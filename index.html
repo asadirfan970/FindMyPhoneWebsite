@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find My Phone - Smart Notification & Location Tracker</title>
+    <meta name="description" content="Download Find My Phone app. Trigger alarms via keywords, track your device, and manage notifications smartly.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #6C63FF;
+            --secondary-color: #2A2D3E;
+            --accent-color: #00D2D3;
+            --background-dark: #121212;
+            --surface-dark: #1E1E1E;
+            --text-light: #F5F5F5;
+            --text-dim: #B0B0B0;
+            --gradient-bg: linear-gradient(135deg, #1E1E1E 0%, #121212 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header */
+        header {
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(30, 30, 30, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+            background: radial-gradient(circle at 50% 50%, rgba(108, 99, 255, 0.15) 0%, transparent 50%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, #b0b0b0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .download-btn {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(108, 99, 255, 0.4);
+            background: #5a52d5;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 5%;
+            background: var(--surface-dark);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: var(--text-light);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .feature-card p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        /* Tech Specs */
+        .tech-specs {
+            padding: 80px 5%;
+            background: var(--background-dark);
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .tech-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 10px;
+        }
+
+        .tech-item i {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 5%;
+            background: var(--surface-dark);
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .developer-link {
+            color: var(--accent-color);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .developer-link:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <i class="fas fa-mobile-alt"></i>
+            Find My Phone
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Never Lose Your Phone Again</h1>
+        <p>Smart notification monitoring, keyword alarms, and instant location tracking via SMS. The ultimate safety tool for your Android device.</p>
+        <a href="app-debug.apk" class="download-btn" download>
+            <i class="fab fa-android"></i> Download APK
+        </a>
+    </section>
+
+    <section class="features">
+        <h2 class="section-title">Key Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-bell"></i></div>
+                <h3>Keyword Alarm</h3>
+                <p>Detects "ASAD" in notifications to trigger a loud alarm, overriding Do Not Disturb mode and maximizing volume instantly.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <h3>Device Locator</h3>
+                <p>Send "FINDME" to receive high-accuracy GPS coordinates via SMS with a direct Google Maps link.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Background Monitoring</h3>
+                <p>Robust NotificationListener service ensures 24/7 monitoring even when the app is closed or phone is locked.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-database"></i></div>
+                <h3>Local Logs & Storage</h3>
+                <p>Keep track of all triggers and activities with a secure local Room database and DataStore preferences.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="tech-specs">
+        <h2 class="section-title">Built With Modern Tech</h2>
+        <div class="tech-grid">
+            <div class="tech-item">
+                <i class="fas fa-code"></i>
+                <span>Jetpack Compose UI</span>
+            </div>
+            <div class="tech-item">
+                <i class="fas fa-cogs"></i>
+                <span>Hilt Dependency Injection</span>
+            </div>
+            <div class="tech-item">
+                <i class="fas fa-briefcase"></i>
+                <span>WorkManager</span>
+            </div>
+            <div class="tech-item">
+                <i class="fas fa-server"></i>
+                <span>Room Database</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Find My Phone. All rights reserved.</p>
+            <p>Developed by <a href="https://metabizsolutions.github.io/asadirfan/" target="_blank" class="developer-link">Asad Irfan</a></p>
+        </div>
+    </footer>
+
+</body>
+</html>
