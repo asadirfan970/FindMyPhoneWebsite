@@ -147,23 +147,19 @@ const storyStates = [
                     <span><i class="fas fa-shield-halved" style="color:#38bdf8;"></i> Universal Listener</span>
                     <span class="ui-pill pill-blue">ALL APPS</span>
                 </div>
-                <div style="font-size:0.78rem;color:#94a3b8;">Extracts <code>MessagingStyle</code>, <code>BigText</code> &amp; SMS PDUs from any app</div>
+                <div style="font-size:0.74rem;color:#94a3b8;">Reads <code>MessagingStyle</code>, <code>BigText</code> &amp; SMS PDUs</div>
             </div>
             <div class="sim-notif" style="margin-top:0;">
-                <div class="sim-notif-head"><span><i class="fab fa-whatsapp"></i> WhatsApp</span><span>just now</span></div>
+                <div class="sim-notif-head"><span><i class="fab fa-whatsapp"></i> WhatsApp</span><span>now</span></div>
                 <div class="sim-notif-body"><strong>Mom:</strong> "ASAD ring now"</div>
             </div>
             <div class="sim-notif" style="margin-top:0;">
-                <div class="sim-notif-head"><span><i class="fab fa-instagram"></i> Instagram DM</span><span>just now</span></div>
+                <div class="sim-notif-head"><span><i class="fab fa-instagram"></i> Instagram DM</span><span>now</span></div>
                 <div class="sim-notif-body"><strong>asad_friend:</strong> "FINDME lost phone!"</div>
-            </div>
-            <div class="sim-notif" style="margin-top:0;border-color:rgba(16,185,129,0.4);">
-                <div class="sim-notif-head" style="color:#34d399;"><span><i class="fab fa-telegram"></i> Telegram</span><span>2s ago</span></div>
-                <div class="sim-notif-body"><strong>Backup:</strong> Keyword verified via TriggerEngine</div>
             </div>
             <div class="sim-console locate" style="margin-top:auto;">
                 <span class="tag">TRIGGER ENGINE MATCHED</span>
-                <div>5s mutex cooldown active • zero duplicate triggers</div>
+                <div>5s mutex cooldown • zero duplicate triggers</div>
             </div>
         `
     },
@@ -175,16 +171,15 @@ const storyStates = [
             <div class="alarm-ring-ui">
                 <div class="siren-circle"><i class="fas fa-volume-high"></i></div>
                 <div>
-                    <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.18rem;">EMERGENCY ALARM</div>
-                    <div style="font-size:0.78rem;opacity:0.92;margin-top:4px;">Keyword "ASAD" triggered from WhatsApp</div>
+                    <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;">EMERGENCY ALARM</div>
+                    <div style="font-size:0.74rem;opacity:0.92;margin-top:2px;">Keyword "ASAD" from WhatsApp</div>
                 </div>
-                <div style="width:100%;background:rgba(0,0,0,0.3);border-radius:14px;padding:12px;font-size:0.76rem;text-align:left;display:grid;gap:6px;">
-                    <div><i class="fas fa-check-circle"></i> Dual-Channel DND Policy Forced OFF</div>
-                    <div><i class="fas fa-check-circle"></i> Alarm &amp; Ring Streams Raised to 100%</div>
-                    <div><i class="fas fa-check-circle"></i> Continuous Vibration + WakeLock Active</div>
+                <div style="width:100%;background:rgba(0,0,0,0.3);border-radius:12px;padding:9px;font-size:0.72rem;text-align:left;display:grid;gap:4px;">
+                    <div><i class="fas fa-check-circle"></i> DND Forced OFF + Volume 100%</div>
+                    <div><i class="fas fa-check-circle"></i> Continuous Vibration + WakeLock</div>
                     <div><i class="fas fa-lock"></i> Un-backable Full-Screen Overlay</div>
                 </div>
-                <div style="width:100%;background:white;color:#991b1b;font-weight:800;padding:11px;border-radius:12px;font-size:0.86rem;">
+                <div style="width:100%;background:white;color:#991b1b;font-weight:800;padding:9px;border-radius:11px;font-size:0.8rem;">
                     ENTER SECURITY PIN TO SILENCE
                 </div>
             </div>
@@ -193,51 +188,51 @@ const storyStates = [
     {
         transform: 'rotateY(-7deg) rotateX(-3deg)',
         pill: 'GPS LOCK',
-        caption: '03 / 04 • 14s Parallel GPS Fix & Verified Dual-SIM Maps SMS',
+        caption: '03 / 04 • 14s Parallel GPS Fix & Dual-SIM Maps SMS',
         html: `
             <div class="ui-card">
                 <div class="ui-card-title">
-                    <span><i class="fas fa-satellite"></i> Multi-Provider Location</span>
+                    <span><i class="fas fa-satellite"></i> Parallel Location</span>
                     <span class="ui-pill pill-green">12m ACC</span>
                 </div>
                 <div class="map-radar">
                     <div class="radar-pin"><i class="fas fa-location-dot"></i></div>
                 </div>
-                <div style="font-size:0.74rem;color:#94a3b8;margin-top:8px;">Fused + Native GPS + Network race in 14s with freshest cache fallback</div>
+                <div style="font-size:0.72rem;color:#94a3b8;margin-top:6px;">Fused + GPS + Network race in 14s</div>
             </div>
             <div class="ui-card">
                 <div class="ui-card-title">
                     <span><i class="fas fa-sim-card" style="color:#34d399;"></i> Dual-SIM GSM-7 SMS</span>
-                    <span class="ui-pill pill-green">RESULT_OK</span>
+                    <span class="ui-pill pill-green">SENT</span>
                 </div>
-                <div style="font-family:'JetBrains Mono',monospace;font-size:0.71rem;color:#cbd5e1;line-height:1.45;">
-                    FindMyPhone: https://maps.google.com/?q=31.52040,74.35870 (Acc:12m, Bat:84%)
+                <div style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:#cbd5e1;line-height:1.4;">
+                    FindMyPhone: maps.google.com/?q=31.5204,74.3587 (Bat:84%)
                 </div>
             </div>
             <div class="sim-console locate" style="margin-top:auto;">
                 <span class="tag">DELIVERY CONFIRMED • SIM 1</span>
-                <div>Verified via carrier PendingIntent &amp; auto-logged</div>
+                <div>Verified via carrier PendingIntent</div>
             </div>
         `
     },
     {
         transform: 'rotateY(9deg) rotateX(-3deg)',
         pill: 'GUARD ON',
-        caption: '04 / 04 • Control Panel Lock & Anti-Shutdown Power Guard',
+        caption: '04 / 04 • Control Panel Lock & Anti-Shutdown Guard',
         html: `
-            <div class="lock-clock" style="margin-top:4px;">
-                <div class="time" style="font-size:2.1rem;">16:05</div>
+            <div class="lock-clock" style="margin-top:2px;">
+                <div class="time" style="font-size:1.95rem;">16:05</div>
                 <div class="date">Screen Locked • Anti-Theft Armed</div>
             </div>
             <div class="shield-overlay-ui">
-                <div style="color:#f87171;font-weight:700;font-size:0.78rem;letter-spacing:0.06em;margin-bottom:6px;">
+                <div style="color:#f87171;font-weight:700;font-size:0.74rem;letter-spacing:0.06em;margin-bottom:4px;">
                     <i class="fas fa-shield-halved"></i> LOCK GUARD ACTIVE
                 </div>
-                <div style="font-size:0.86rem;font-weight:700;color:white;">
+                <div style="font-size:0.82rem;font-weight:700;color:white;">
                     Control Panel &amp; Power Menu Blocked
                 </div>
-                <div style="font-size:0.74rem;color:#94a3b8;margin-top:6px;">
-                    Quick Settings swipe-down &amp; GlobalActions shutdown menu collapsed instantly while locked.
+                <div style="font-size:0.71rem;color:#94a3b8;margin-top:4px;">
+                    Quick Settings &amp; Shutdown dismissed instantly while locked.
                 </div>
             </div>
             <div class="ui-card">
@@ -245,11 +240,11 @@ const storyStates = [
                     <span><i class="fas fa-user-lock" style="color:#38bdf8;"></i> Anti-Uninstall + PIN</span>
                     <span class="ui-pill pill-blue">PROTECTED</span>
                 </div>
-                <div style="font-size:0.74rem;color:#94a3b8;">Device Admin active • SHA-256 PIN lock • Tamper siren armed</div>
+                <div style="font-size:0.71rem;color:#94a3b8;">Device Admin • SHA-256 PIN • Tamper Siren</div>
             </div>
             <div class="sim-console guard" style="margin-top:auto;">
                 <span class="tag">TAMPER LOGGED</span>
-                <div>Event: TAMPER_POWER_MENU • Action: Dismissed</div>
+                <div>TAMPER_POWER_MENU • Dismissed</div>
             </div>
         `
     }

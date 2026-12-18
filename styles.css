@@ -619,11 +619,12 @@ main, header, footer {
 }
 
 .scrolly-rail {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
     width: 100%;
-    padding: 6px;
+    padding: 5px;
     border-radius: 999px;
     background: rgba(13, 21, 42, 0.82);
     border: 1px solid var(--border);
@@ -631,11 +632,12 @@ main, header, footer {
 }
 
 .scrolly-pill {
+    flex: 1 1 auto;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    padding: 8px 10px;
+    gap: 5px;
+    padding: 7px 9px;
     border-radius: 999px;
     border: 1px solid transparent;
     background: transparent;
@@ -677,15 +679,20 @@ main, header, footer {
 }
 
 .scrolly-live-caption {
-    font-size: 0.82rem;
+    max-width: 100%;
+    font-size: 0.8rem;
     color: var(--text-muted);
     text-align: center;
     font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .story-phone {
-    width: 348px;
-    height: min(675px, calc(100vh - 155px));
+    width: 326px;
+    height: min(620px, calc(100vh - 206px));
+    height: min(620px, calc(100dvh - 206px));
     transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -1478,12 +1485,13 @@ footer {
         height: 250vh;
     }
     .scrolly-viewport {
-        top: 66px;
-        gap: 12px;
+        top: 64px;
+        gap: 8px;
     }
     .story-phone {
-        width: min(322px, 86vw);
-        height: min(600px, calc(100vh - 154px));
+        width: min(296px, 80vw);
+        height: min(555px, calc(100vh - 165px));
+        height: min(555px, calc(100dvh - 165px));
     }
     .tutorial-shell {
         grid-template-columns: 1fr;
@@ -1586,16 +1594,59 @@ footer {
         height: 540px;
     }
     .story-phone {
-        width: min(312px, 86vw);
-        height: min(565px, calc(100vh - 150px));
+        width: min(274px, 76vw);
+        height: min(495px, calc(100vh - 156px));
+        height: min(495px, calc(100dvh - 156px));
+    }
+    .story-phone .phone-statusbar {
+        padding: 9px 15px 4px;
+        font-size: 0.68rem;
+    }
+    .story-phone .story-ui {
+        padding: 10px;
+        gap: 7px;
+    }
+    .story-phone .ui-card,
+    .story-phone .sim-notif,
+    .story-phone .shield-overlay-ui {
+        padding: 9px 10px;
+        border-radius: 13px;
+    }
+    .story-phone .sim-console {
+        padding: 8px 10px;
+        font-size: 0.68rem;
+        border-radius: 12px;
+    }
+    .story-phone .lock-clock .time {
+        font-size: 1.6rem !important;
+    }
+    .story-phone .lock-clock .date {
+        font-size: 0.7rem;
+    }
+    .story-phone .map-radar {
+        height: 96px;
+    }
+    .story-phone .alarm-ring-ui {
+        padding: 12px 10px;
+        gap: 8px;
+    }
+    .story-phone .siren-circle {
+        width: 52px;
+        height: 52px;
+        font-size: 1.3rem;
+        box-shadow: 0 0 0 9px rgba(255, 255, 255, 0.16);
     }
     .scrolly-rail {
-        gap: 4px;
+        gap: 3px;
         padding: 4px;
     }
     .scrolly-pill {
-        padding: 7px 4px;
-        font-size: 0.7rem;
+        padding: 6px 6px;
+        font-size: 0.67rem;
+        gap: 3px;
+    }
+    .scrolly-live-caption {
+        font-size: 0.74rem;
     }
     .hero-metrics {
         grid-template-columns: 1fr;
@@ -1615,8 +1666,13 @@ footer {
         height: 500px;
     }
     .story-phone {
-        width: min(296px, 88vw);
-        height: min(525px, calc(100vh - 144px));
+        width: min(258px, 74vw);
+        height: min(468px, calc(100vh - 150px));
+        height: min(468px, calc(100dvh - 150px));
+    }
+    .scrolly-pill {
+        font-size: 0.63rem;
+        padding: 5px 4px;
     }
     .btn-lg {
         width: 100%;
