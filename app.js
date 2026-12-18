@@ -245,15 +245,26 @@ storySteps.forEach((step) => {
     step.addEventListener('click', () => setStoryStep(Number(step.dataset.step)));
 });
 
-const stepObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-            setStoryStep(Number(entry.target.dataset.step));
+function syncStoryStepOnScroll() {
+    if (!storySteps.length) return;
+    const anchorY = window.innerWidth <= 1024
+        ? window.innerHeight * 0.66
+        : window.innerHeight * 0.45;
+    let bestIndex = 0;
+    let bestDist = Infinity;
+    storySteps.forEach((step, idx) => {
+        const rect = step.getBoundingClientRect();
+        const center = rect.top + rect.height / 2;
+        const dist = Math.abs(center - anchorY);
+        if (dist < bestDist) {
+            bestDist = dist;
+            bestIndex = idx;
         }
     });
-}, { rootMargin: '-38% 0px -38% 0px', threshold: 0.1 });
+    setStoryStep(bestIndex);
+}
 
-storySteps.forEach((step) => stepObserver.observe(step));
+window.addEventListener('scroll', syncStoryStepOnScroll, { passive: true });
 setStoryStep(0);
 
 // Real Interactive 6-Step Tutorials
