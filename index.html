@@ -3,305 +3,395 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Find My Phone - Smart Notification & Location Tracker</title>
-    <meta name="description" content="Download Find My Phone app. Trigger alarms via keywords, track your device, and manage notifications smartly.">
+    <title>Find My Phone — 3D Anti-Theft, Lock Guard &amp; Remote Recovery</title>
+    <meta name="description" content="Find My Phone for Android: universal keyword alarm across WhatsApp/Instagram/Telegram/SMS, auto DND off, Dual-SIM GPS SMS recovery, and Lock Screen Control Panel & Power Menu Guard. Built by Asad Irfan.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --primary-color: #6C63FF;
-            --secondary-color: #2A2D3E;
-            --accent-color: #00D2D3;
-            --background-dark: #121212;
-            --surface-dark: #1E1E1E;
-            --text-light: #F5F5F5;
-            --text-dim: #B0B0B0;
-            --gradient-bg: linear-gradient(135deg, #1E1E1E 0%, #121212 100%);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--background-dark);
-            color: var(--text-light);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        /* Header */
-        header {
-            padding: 20px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(30, 30, 30, 0.8);
-            backdrop-filter: blur(10px);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .logo i {
-            font-size: 1.8rem;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 90vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 0 5%;
-            background: radial-gradient(circle at 50% 50%, rgba(108, 99, 255, 0.15) 0%, transparent 50%);
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 20px;
-            background: linear-gradient(to right, #fff, #b0b0b0);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            line-height: 1.2;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            color: var(--text-dim);
-            max-width: 600px;
-            margin-bottom: 40px;
-        }
-
-        .download-btn {
-            background: var(--primary-color);
-            color: white;
-            padding: 15px 40px;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
-        }
-
-        .download-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(108, 99, 255, 0.4);
-            background: #5a52d5;
-        }
-
-        /* Features Section */
-        .features {
-            padding: 80px 5%;
-            background: var(--surface-dark);
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 60px;
-            color: var(--text-light);
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .feature-card {
-            background: rgba(255, 255, 255, 0.03);
-            padding: 30px;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: transform 0.3s ease, border-color 0.3s ease;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--primary-color);
-        }
-
-        .feature-icon {
-            font-size: 2rem;
-            color: var(--accent-color);
-            margin-bottom: 20px;
-        }
-
-        .feature-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 15px;
-            color: var(--text-light);
-        }
-
-        .feature-card p {
-            color: var(--text-dim);
-            font-size: 0.95rem;
-        }
-
-        /* Tech Specs */
-        .tech-specs {
-            padding: 80px 5%;
-            background: var(--background-dark);
-        }
-
-        .tech-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .tech-item {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.02);
-            border-radius: 10px;
-        }
-
-        .tech-item i {
-            color: var(--primary-color);
-            font-size: 1.2rem;
-        }
-
-        /* Footer */
-        footer {
-            padding: 40px 5%;
-            background: var(--surface-dark);
-            text-align: center;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .footer-content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .developer-link {
-            color: var(--accent-color);
-            font-weight: 600;
-            transition: color 0.3s ease;
-        }
-
-        .developer-link:hover {
-            color: #fff;
-            text-decoration: underline;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-            .section-title {
-                font-size: 2rem;
-            }
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="ambient-glow" aria-hidden="true"></div>
 
-    <header>
-        <div class="logo">
-            <i class="fas fa-mobile-alt"></i>
-            Find My Phone
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="#" class="brand">
+                <span class="brand-icon"><i class="fas fa-shield-halved"></i></span>
+                <span>Find My Phone</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Primary">
+                <a href="#experience">3D Experience</a>
+                <a href="#tutorials">Real Tutorials</a>
+                <a href="#features">Security Suite</a>
+                <a href="#download">Download</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="https://github.com/asadirfan970/FindMyPhone" target="_blank" rel="noopener" class="btn btn-glass">
+                    <i class="fab fa-github"></i> Source
+                </a>
+                <a href="app-debug.apk" class="btn btn-primary" download>
+                    <i class="fab fa-android"></i> Get APK
+                </a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <div class="mobile-drawer" id="mobileDrawer">
+            <a href="#experience">3D Scroll Experience</a>
+            <a href="#tutorials">Interactive Tutorials</a>
+            <a href="#features">Security Features</a>
+            <a href="#download">Download APK</a>
+            <a href="https://github.com/asadirfan970/FindMyPhone" target="_blank" rel="noopener">GitHub Repository</a>
         </div>
     </header>
 
-    <section class="hero">
-        <h1>Never Lose Your Phone Again</h1>
-        <p>Smart notification monitoring, keyword alarms, and instant location tracking via SMS. The ultimate safety tool for your Android device.</p>
-        <a href="app-debug.apk" class="download-btn" download>
-            <i class="fab fa-android"></i> Download APK
-        </a>
-    </section>
+    <main>
+        <!-- HERO + LIVE 3D INTERACTIVE PHONE -->
+        <section class="container hero" id="hero">
+            <div class="hero-copy">
+                <div class="eyebrow">
+                    <span class="pulse-dot"></span>
+                    <span>v2.0 Anti-Theft Shield • 120Hz Jetpack Compose</span>
+                </div>
+                <h1>
+                    Stop Thieves Cold.<br>
+                    <span class="gradient-text">Recover Your Phone Anywhere.</span>
+                </h1>
+                <p class="hero-desc">
+                    Trigger a full-volume DND-off siren or fetch live GPS coordinates via SMS from WhatsApp, Instagram, Telegram, or SMS — while blocking Lock Screen Quick Settings and the Power Menu.
+                </p>
+                <div class="hero-cta">
+                    <a href="app-debug.apk" class="btn btn-primary btn-lg" download>
+                        <i class="fab fa-android"></i> Download APK (v2.0)
+                    </a>
+                    <a href="#tutorials" class="btn btn-glass btn-lg">
+                        <i class="fas fa-play-circle"></i> Interactive Tutorial
+                    </a>
+                </div>
+                <div class="hero-metrics">
+                    <div class="metric-pill">
+                        <strong>All Apps</strong>
+                        <span>WA, IG, TG &amp; SMS Triggers</span>
+                    </div>
+                    <div class="metric-pill">
+                        <strong>Lock Guard</strong>
+                        <span>QS &amp; Power Menu Block</span>
+                    </div>
+                    <div class="metric-pill">
+                        <strong>Dual-SIM</strong>
+                        <span>Verified GPS SMS Reply</span>
+                    </div>
+                </div>
+            </div>
 
-    <section class="features">
-        <h2 class="section-title">Key Features</h2>
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon"><i class="fas fa-bell"></i></div>
-                <h3>Keyword Alarm</h3>
-                <p>Detects "ASAD" in notifications to trigger a loud alarm, overriding Do Not Disturb mode and maximizing volume instantly.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon"><i class="fas fa-map-marker-alt"></i></div>
-                <h3>Device Locator</h3>
-                <p>Send "FINDME" to receive high-accuracy GPS coordinates via SMS with a direct Google Maps link.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
-                <h3>Background Monitoring</h3>
-                <p>Robust NotificationListener service ensures 24/7 monitoring even when the app is closed or phone is locked.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon"><i class="fas fa-database"></i></div>
-                <h3>Local Logs & Storage</h3>
-                <p>Keep track of all triggers and activities with a secure local Room database and DataStore preferences.</p>
-            </div>
-        </div>
-    </section>
+            <div class="hero-stage">
+                <div class="phone-3d-wrap" id="heroPhoneWrap">
+                    <div class="phone-chassis">
+                        <div class="phone-screen">
+                            <div class="phone-glare"></div>
+                            <div class="phone-statusbar">
+                                <span>16:05</span>
+                                <span class="phone-camera"></span>
+                                <div class="status-icons">
+                                    <span class="dnd-pill" id="heroDndPill">DND ON</span>
+                                    <i class="fas fa-signal"></i>
+                                    <i class="fas fa-battery-three-quarters"></i>
+                                </div>
+                            </div>
+                            <div class="phone-body">
+                                <div>
+                                    <div class="lock-clock">
+                                        <div class="time">16:05</div>
+                                        <div class="date">Locked • Anti-Theft Armed</div>
+                                    </div>
+                                    <div class="sim-notif" id="heroNotif">
+                                        <div class="sim-notif-head">
+                                            <span id="heroNotifApp"><i class="fab fa-whatsapp"></i> WhatsApp</span>
+                                            <span>now</span>
+                                        </div>
+                                        <div class="sim-notif-body" id="heroNotifText">
+                                            Tap a simulation below to test the 3D phone live.
+                                        </div>
+                                    </div>
+                                </div>
 
-    <section class="tech-specs">
-        <h2 class="section-title">Built With Modern Tech</h2>
-        <div class="tech-grid">
-            <div class="tech-item">
-                <i class="fas fa-code"></i>
-                <span>Jetpack Compose UI</span>
+                                <div class="sim-console" id="heroConsole">
+                                    <span class="tag">SHIELD READY</span>
+                                    <div id="heroConsoleBody">
+                                        Monitoring all apps + Lock Guard active. Try triggering Alarm, Locate, Control Panel, or Power Menu below.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sandbox-controls" aria-label="Interactive Phone Simulator">
+                    <button class="chip-btn active" data-sim="alarm">
+                        <i class="fas fa-bell"></i> WA: "ASAD"
+                    </button>
+                    <button class="chip-btn" data-sim="locate">
+                        <i class="fas fa-location-crosshairs"></i> SMS: "FINDME"
+                    </button>
+                    <button class="chip-btn" data-sim="qs">
+                        <i class="fas fa-sliders"></i> Pull Control Panel
+                    </button>
+                    <button class="chip-btn" data-sim="power">
+                        <i class="fas fa-power-off"></i> Hold Power Off
+                    </button>
+                </div>
             </div>
-            <div class="tech-item">
-                <i class="fas fa-cogs"></i>
-                <span>Hilt Dependency Injection</span>
+        </section>
+
+        <!-- SCROLL TO EXPERIENCE: 3D STORYTELLING -->
+        <section class="section container" id="experience">
+            <div class="section-head reveal">
+                <span class="section-kicker">Scroll To Experience</span>
+                <h2>See Every Defense Layer React in Real Time</h2>
+                <p>Scroll through the four real-world scenarios below and watch the 3D device morph through detection, DND override, GPS SMS recovery, and lock-screen tamper defense.</p>
             </div>
-            <div class="tech-item">
-                <i class="fas fa-briefcase"></i>
-                <span>WorkManager</span>
+
+            <div class="scrolly-grid">
+                <div class="scrolly-steps">
+                    <article class="story-step active" data-step="0">
+                        <div class="step-badge"><i class="fas fa-satellite-dish"></i> 01 • UNIVERSAL TRIGGER</div>
+                        <h3>Trigger From Any Messaging App</h3>
+                        <p>Send your secret keyword from WhatsApp, Instagram, Telegram, Messenger, or standard SMS. `NotificationListener` extracts `MessagingStyle`, `BigText`, and inbox lines — backed up by `SmsTriggerReceiver`.</p>
+                        <div class="story-tags">
+                            <span class="story-tag">WhatsApp / IG / TG</span>
+                            <span class="story-tag">Direct SMS Fallback</span>
+                            <span class="story-tag">5s Debounce Lock</span>
+                        </div>
+                    </article>
+
+                    <article class="story-step" data-step="1">
+                        <div class="step-badge"><i class="fas fa-volume-high"></i> 02 • AUTO DND OFF + SIREN</div>
+                        <h3>Turns Do Not Disturb Off &amp; Blasts Max Volume</h3>
+                        <p>Even if your phone is in DND or silent mode, dual-channel policy calls turn DND OFF, raise Alarm &amp; Ring volumes to 100%, pulse continuous vibration, and show an un-backable lock-screen siren.</p>
+                        <div class="story-tags">
+                            <span class="story-tag">DND Auto-Off</span>
+                            <span class="story-tag">Full-Screen Intent</span>
+                            <span class="story-tag">Optional PIN to Stop</span>
+                        </div>
+                    </article>
+
+                    <article class="story-step" data-step="2">
+                        <div class="step-badge"><i class="fas fa-location-dot"></i> 03 • MULTI-PROVIDER GPS + DUAL-SIM SMS</div>
+                        <h3>Fast Parallel Location &amp; Verified Carrier SMS</h3>
+                        <p>Acquires a WakeLock immediately, races Google Fused Location and native GPS/Network providers in 14 seconds, falls back to freshest cached fix, and dispatches a single-part GSM-7 Maps SMS across active SIMs.</p>
+                        <div class="story-tags">
+                            <span class="story-tag">14s Parallel Fix</span>
+                            <span class="story-tag">Dual-SIM Retry</span>
+                            <span class="story-tag">Battery % Included</span>
+                        </div>
+                    </article>
+
+                    <article class="story-step" data-step="3">
+                        <div class="step-badge"><i class="fas fa-lock"></i> 04 • LOCK SCREEN TAMPER GUARD</div>
+                        <h3>Blocks Control Panel &amp; Power Menu When Locked</h3>
+                        <p>If someone tries to pull down Quick Settings to enable Airplane Mode or holds Power to shut down the phone while locked, `AntiTheftAccessibilityService` dismisses it instantly and logs the attempt.</p>
+                        <div class="story-tags">
+                            <span class="story-tag">Quick Settings Lock</span>
+                            <span class="story-tag">Anti-Shutdown Guard</span>
+                            <span class="story-tag">Device Admin Lock</span>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="scrolly-sticky">
+                    <div class="phone-chassis story-phone" id="storyPhone">
+                        <div class="phone-screen">
+                            <div class="phone-glare"></div>
+                            <div class="phone-statusbar">
+                                <span>16:05</span>
+                                <span class="phone-camera"></span>
+                                <div class="status-icons">
+                                    <span class="dnd-pill off" id="storyDndPill">SHIELD ON</span>
+                                    <i class="fas fa-wifi"></i>
+                                </div>
+                            </div>
+                            <div class="story-ui" id="storyScreenContent"></div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="tech-item">
-                <i class="fas fa-server"></i>
-                <span>Room Database</span>
+        </section>
+
+        <!-- REAL INTERACTIVE TUTORIALS -->
+        <section class="section container" id="tutorials">
+            <div class="section-head reveal">
+                <span class="section-kicker">Interactive Walkthrough</span>
+                <h2>Real 6-Step Setup Tutorial</h2>
+                <p>Click through each step and toggle the interactive Android permission preview to see exactly how to configure Find My Phone on your device.</p>
             </div>
-        </div>
-    </section>
+
+            <div class="tutorial-shell reveal">
+                <div class="tut-list" id="tutList">
+                    <button class="tut-item active" data-tut="0">
+                        <span class="tut-num">1</span>
+                        <div>
+                            <h4>Install &amp; Arm Shield</h4>
+                            <p>Download APK and enable Master Protection</p>
+                        </div>
+                    </button>
+                    <button class="tut-item" data-tut="1">
+                        <span class="tut-num">2</span>
+                        <div>
+                            <h4>Grant Background Location &amp; SMS</h4>
+                            <p>Select "Allow all the time" + Send/Receive SMS</p>
+                        </div>
+                    </button>
+                    <button class="tut-item" data-tut="2">
+                        <span class="tut-num">3</span>
+                        <div>
+                            <h4>Enable Notification Listener</h4>
+                            <p>Allow reading WhatsApp, IG, Telegram &amp; SMS alerts</p>
+                        </div>
+                    </button>
+                    <button class="tut-item" data-tut="3">
+                        <span class="tut-num">4</span>
+                        <div>
+                            <h4>Enable Accessibility Lock Guard</h4>
+                            <p>Block Lock Screen Control Panel &amp; Power Menu</p>
+                        </div>
+                    </button>
+                    <button class="tut-item" data-tut="4">
+                        <span class="tut-num">5</span>
+                        <div>
+                            <h4>Allow DND Override &amp; Set PIN</h4>
+                            <p>Ensure DND turns off &amp; lock app with a Security PIN</p>
+                        </div>
+                    </button>
+                    <button class="tut-item" data-tut="5">
+                        <span class="tut-num">6</span>
+                        <div>
+                            <h4>Verify in Diagnostics Screen</h4>
+                            <p>Run live SMS, GPS, Alarm &amp; Listener self-check</p>
+                        </div>
+                    </button>
+                </div>
+
+                <div class="tut-stage">
+                    <div>
+                        <span class="section-kicker" id="tutKicker">STEP 1 OF 6</span>
+                        <h3 id="tutTitle" style="font-family:'Space Grotesk',sans-serif;font-size:1.5rem;margin-bottom:8px;"></h3>
+                        <p id="tutDesc" style="color:var(--text-muted);font-size:0.95rem;margin-bottom:18px;"></p>
+
+                        <div class="android-mock-settings">
+                            <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.82rem;color:var(--text-muted);">
+                                <span id="tutMockHeader"><i class="fas fa-gear"></i> Android Settings Preview</span>
+                                <span class="ui-pill pill-blue" id="tutMockBadge">Interactive</span>
+                            </div>
+                            <div class="mock-row" id="tutToggleRow" role="button" tabindex="0" aria-pressed="true">
+                                <div>
+                                    <div style="font-weight:700;font-size:0.92rem;" id="tutMockLabel"></div>
+                                    <div style="font-size:0.78rem;color:var(--text-muted);" id="tutMockSub"></div>
+                                </div>
+                                <div class="mock-switch on" id="tutMockSwitch"></div>
+                            </div>
+                            <div style="margin-top:12px;font-size:0.8rem;color:#cbd5e1;" id="tutTip"></div>
+                        </div>
+                    </div>
+
+                    <div class="tut-controls">
+                        <button class="btn btn-glass" id="tutPrev"><i class="fas fa-arrow-left"></i> Previous</button>
+                        <button class="btn btn-primary" id="tutNext">Next Step <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BENTO SECURITY FEATURES -->
+        <section class="section container" id="features">
+            <div class="section-head reveal">
+                <span class="section-kicker">Architecture &amp; Capabilities</span>
+                <h2>Built for Real-World Theft Scenarios</h2>
+                <p>Every layer was engineered and hardened for modern Android 8–16 devices at buttery 120Hz fluidity.</p>
+            </div>
+
+            <div class="bento-grid">
+                <div class="bento-card tilt-card reveal">
+                    <div class="bento-icon"><i class="fas fa-sliders"></i></div>
+                    <h3>Control Panel Lock</h3>
+                    <p>Detects Quick Settings &amp; notification shade expansion on the lock screen and collapses it immediately so Airplane Mode or Data cannot be disabled.</p>
+                </div>
+
+                <div class="bento-card tilt-card reveal">
+                    <div class="bento-icon"><i class="fas fa-power-off"></i></div>
+                    <h3>Power Menu Guard</h3>
+                    <p>Intercepts the software Power Off / Restart menu while locked, flashes a security shield banner, and optionally sounds a tamper siren. (Hardware 10–15s force reset is OS/chipset level.)</p>
+                </div>
+
+                <div class="bento-card tilt-card reveal">
+                    <div class="bento-icon"><i class="fas fa-comments"></i></div>
+                    <h3>Any-App Message Triggers</h3>
+                    <p>Extracts `MessagingStyle`, `BigText`, inbox lines, and direct SMS PDUs so keywords trigger from WhatsApp, Instagram, Telegram, or SMS.</p>
+                </div>
+
+                <div class="bento-card tilt-card reveal">
+                    <div class="bento-icon"><i class="fas fa-bell-slash"></i></div>
+                    <h3>True DND Turn-Off</h3>
+                    <p>Combines `NotificationManager` policy override and `NotificationListenerService` filter control with a 250ms OEM race-condition retry.</p>
+                </div>
+
+                <div class="bento-card tilt-card reveal">
+                    <div class="bento-icon"><i class="fas fa-sim-card"></i></div>
+                    <h3>Dual-SIM Verified SMS</h3>
+                    <p>Uses pure GSM-7 single-part SMS (`&lt;= 160` chars), `sentIntent` carrier verification, and automatic SIM fallback when a SIM is unset or busy.</p>
+                </div>
+
+                <div class="bento-card tilt-card reveal">
+                    <div class="bento-icon"><i class="fas fa-user-shield"></i></div>
+                    <h3>Security PIN &amp; Anti-Uninstall</h3>
+                    <p>Salted SHA-256 PIN gate protects app settings and alarm silencing, paired with optional Device Admin anti-uninstall and boot auto-restart.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- DOWNLOAD CTA -->
+        <section class="section container" id="download">
+            <div class="cta-banner reveal">
+                <h2>Ready to Protect Your Android Device?</h2>
+                <p>Install the latest v2.0 build with 120Hz Jetpack Compose UI, Lock Guard Accessibility shields, and Dual-SIM GPS SMS recovery.</p>
+                <div class="hero-cta" style="justify-content:center;margin-bottom:0;">
+                    <a href="app-debug.apk" class="btn btn-primary btn-lg" download>
+                        <i class="fab fa-android"></i> Download Find My Phone APK
+                    </a>
+                    <a href="https://github.com/asadirfan970/FindMyPhone" target="_blank" rel="noopener" class="btn btn-glass btn-lg">
+                        <i class="fab fa-github"></i> View GitHub Repo
+                    </a>
+                </div>
+                <div class="specs-row">
+                    <span class="spec-chip"><i class="fab fa-android"></i> Android 8.0+ (API 26–36)</span>
+                    <span class="spec-chip"><i class="fas fa-gauge-high"></i> 120Hz Adaptive UI</span>
+                    <span class="spec-chip"><i class="fas fa-database"></i> Room + DataStore</span>
+                    <span class="spec-chip"><i class="fas fa-code"></i> Kotlin + Hilt + Compose</span>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer>
-        <div class="footer-content">
-            <p>&copy; 2025 Find My Phone. All rights reserved.</p>
-            <p>Developed by <a href="https://metabizsolutions.github.io/asadirfan/" target="_blank" class="developer-link">Asad Irfan</a></p>
+        <div class="container footer-inner">
+            <p>&copy; 2026 Find My Phone. Crafted by <strong style="color:var(--text);">Asad Irfan</strong>.</p>
+            <div class="footer-links">
+                <a href="https://metabizsolutions.github.io/asadirfan/" target="_blank" rel="noopener">
+                    <i class="fas fa-globe"></i> Asad Irfan Portfolio
+                </a>
+                <a href="https://github.com/asadirfan970/FindMyPhone" target="_blank" rel="noopener">
+                    <i class="fab fa-github"></i> App Source
+                </a>
+                <a href="#tutorials">Setup Guide</a>
+            </div>
         </div>
     </footer>
 
+    <script type="module" src="app.js"></script>
 </body>
 </html>

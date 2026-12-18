@@ -1,0 +1,501 @@
+// Find My Phone Website — 3D WebGL, Scroll Choreography & Interactive Tutorials
+
+const scrollProgress = document.getElementById('scrollProgress');
+const menuToggle = document.getElementById('menuToggle');
+const mobileDrawer = document.getElementById('mobileDrawer');
+
+menuToggle?.addEventListener('click', () => {
+    const isOpen = mobileDrawer.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+});
+
+mobileDrawer?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        menuToggle?.setAttribute('aria-expanded', 'false');
+    });
+});
+
+// Scroll Progress Bar
+let scrollRatio = 0;
+function updateScrollProgress() {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    scrollRatio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    if (scrollProgress) {
+        scrollProgress.style.width = `${(scrollRatio * 100).toFixed(2)}%`;
+    }
+}
+window.addEventListener('scroll', updateScrollProgress, { passive: true });
+updateScrollProgress();
+
+// Pointer tracking for 3D parallax
+const pointer = { x: 0, y: 0 };
+window.addEventListener('pointermove', (e) => {
+    pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+    pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
+}, { passive: true });
+
+// Hero 3D Phone Mouse Tilt
+const heroPhoneWrap = document.getElementById('heroPhoneWrap');
+if (heroPhoneWrap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let targetRx = 4;
+    let targetRy = -10;
+    let curRx = 4;
+    let curRy = -10;
+
+    window.addEventListener('pointermove', (e) => {
+        if (window.innerWidth < 900) return;
+        const nx = (e.clientX / window.innerWidth) - 0.5;
+        const ny = (e.clientY / window.innerHeight) - 0.5;
+        targetRy = nx * 22;
+        targetRx = -ny * 16;
+    }, { passive: true });
+
+    function animateHeroPhone() {
+        curRx += (targetRx - curRx) * 0.08;
+        curRy += (targetRy - curRy) * 0.08;
+        heroPhoneWrap.style.transform = `rotateX(${curRx.toFixed(2)}deg) rotateY(${curRy.toFixed(2)}deg)`;
+        requestAnimationFrame(animateHeroPhone);
+    }
+    animateHeroPhone();
+}
+
+// Hero Interactive Simulator
+const heroDndPill = document.getElementById('heroDndPill');
+const heroNotifApp = document.getElementById('heroNotifApp');
+const heroNotifText = document.getElementById('heroNotifText');
+const heroConsole = document.getElementById('heroConsole');
+const heroConsoleBody = document.getElementById('heroConsoleBody');
+
+const simScenarios = {
+    alarm: {
+        dndLabel: 'DND OFF',
+        dndOff: true,
+        app: '<i class="fab fa-whatsapp"></i> WhatsApp • Mom',
+        text: '"ASAD please pick up!"',
+        consoleClass: 'sim-console alarm',
+        tag: 'EMERGENCY ALARM ACTIVE',
+        body: 'DND turned OFF • Volume 100% • Siren & vibration active on lock screen.'
+    },
+    locate: {
+        dndLabel: 'DND ON',
+        dndOff: false,
+        app: '<i class="fas fa-comment-sms"></i> SMS • +92 300 ***4567',
+        text: '"FINDME"',
+        consoleClass: 'sim-console locate',
+        tag: 'DUAL-SIM GPS SMS SENT',
+        body: 'Live Fix: https://maps.google.com/?q=31.52040,74.35870 (Acc:12m, Bat:84%) confirmed via SIM1.'
+    },
+    qs: {
+        dndLabel: 'LOCKED',
+        dndOff: true,
+        app: '<i class="fas fa-sliders"></i> SystemUI Quick Settings',
+        text: 'Swipe-down detected while screen is locked',
+        consoleClass: 'sim-console guard',
+        tag: 'CONTROL PANEL BLOCKED',
+        body: 'Accessibility Guard collapsed Quick Settings immediately. Airplane Mode & Data remain protected.'
+    },
+    power: {
+        dndLabel: 'LOCKED',
+        dndOff: true,
+        app: '<i class="fas fa-power-off"></i> GlobalActions Power Menu',
+        text: 'Power Off / Restart dialog detected on lock screen',
+        consoleClass: 'sim-console guard',
+        tag: 'POWER MENU DISMISSED',
+        body: 'Anti-Shutdown Guard dismissed Power Menu & logged TAMPER_POWER_MENU event.'
+    }
+};
+
+function applyHeroSim(key) {
+    const data = simScenarios[key];
+    if (!data) return;
+    document.querySelectorAll('.chip-btn[data-sim]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.sim === key);
+    });
+    heroDndPill.textContent = data.dndLabel;
+    heroDndPill.classList.toggle('off', data.dndOff);
+    heroNotifApp.innerHTML = data.app;
+    heroNotifText.textContent = data.text;
+    heroConsole.className = data.consoleClass;
+    heroConsole.querySelector('.tag').textContent = data.tag;
+    heroConsoleBody.textContent = data.body;
+}
+
+document.querySelectorAll('.chip-btn[data-sim]').forEach((btn) => {
+    btn.addEventListener('click', () => applyHeroSim(btn.dataset.sim));
+});
+applyHeroSim('alarm');
+
+// Scroll-to-Experience Scrollytelling Phone
+const storySteps = Array.from(document.querySelectorAll('.story-step'));
+const storyPhone = document.getElementById('storyPhone');
+const storyDndPill = document.getElementById('storyDndPill');
+const storyScreenContent = document.getElementById('storyScreenContent');
+
+const storyStates = [
+    {
+        transform: 'rotateY(-12deg) rotateX(6deg)',
+        pill: 'LISTENING',
+        html: `
+            <div class="ui-card">
+                <div class="ui-card-title">
+                    <span><i class="fas fa-shield-halved" style="color:#38bdf8;"></i> Universal Listener</span>
+                    <span class="ui-pill pill-blue">ALL APPS</span>
+                </div>
+                <div style="font-size:0.78rem;color:#94a3b8;">Monitoring WhatsApp, Instagram, Telegram, Messenger &amp; SMS PDUs</div>
+            </div>
+            <div class="sim-notif" style="margin-top:0;">
+                <div class="sim-notif-head"><span><i class="fab fa-instagram"></i> Instagram DM</span><span>just now</span></div>
+                <div class="sim-notif-body"><strong>asad_friend:</strong> "FINDME lost phone!"</div>
+            </div>
+            <div class="sim-notif" style="margin-top:0;border-color:rgba(16,185,129,0.4);">
+                <div class="sim-notif-head" style="color:#34d399;"><span><i class="fab fa-telegram"></i> Telegram</span><span>just now</span></div>
+                <div class="sim-notif-body"><strong>Backup:</strong> "ASAD ring now"</div>
+            </div>
+            <div class="sim-console locate" style="margin-top:auto;">
+                <span class="tag">TRIGGER ENGINE MATCHED</span>
+                <div>5s mutex cooldown active • zero duplicate triggers</div>
+            </div>
+        `
+    },
+    {
+        transform: 'rotateY(10deg) rotateX(4deg)',
+        pill: 'DND OFF',
+        html: `
+            <div class="alarm-ring-ui">
+                <div class="siren-circle"><i class="fas fa-volume-high"></i></div>
+                <div>
+                    <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;">EMERGENCY ALARM</div>
+                    <div style="font-size:0.76rem;opacity:0.9;margin-top:4px;">Keyword "ASAD" from WhatsApp</div>
+                </div>
+                <div style="width:100%;background:rgba(0,0,0,0.28);border-radius:12px;padding:10px;font-size:0.74rem;">
+                    <div><i class="fas fa-check-circle"></i> DND Forced OFF</div>
+                    <div><i class="fas fa-check-circle"></i> Alarm + Ring Volume 100%</div>
+                    <div><i class="fas fa-lock"></i> Back Gesture Blocked</div>
+                </div>
+                <div style="width:100%;background:white;color:#991b1b;font-weight:700;padding:10px;border-radius:12px;font-size:0.84rem;">
+                    ENTER PIN TO SILENCE
+                </div>
+            </div>
+        `
+    },
+    {
+        transform: 'rotateY(-8deg) rotateX(-5deg)',
+        pill: 'GPS LOCK',
+        html: `
+            <div class="ui-card">
+                <div class="ui-card-title">
+                    <span><i class="fas fa-satellite"></i> Parallel Location Fix</span>
+                    <span class="ui-pill pill-green">12m ACC</span>
+                </div>
+                <div class="map-radar">
+                    <div class="radar-pin"><i class="fas fa-location-dot"></i></div>
+                </div>
+            </div>
+            <div class="ui-card">
+                <div class="ui-card-title">
+                    <span><i class="fas fa-sim-card" style="color:#34d399;"></i> Dual-SIM SMS Dispatched</span>
+                    <span class="ui-pill pill-green">RESULT_OK</span>
+                </div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:#cbd5e1;line-height:1.45;">
+                    FindMyPhone: https://maps.google.com/?q=31.52040,74.35870 (Acc:12m, Bat:84%)
+                </div>
+            </div>
+        `
+    },
+    {
+        transform: 'rotateY(12deg) rotateX(-4deg)',
+        pill: 'GUARD ON',
+        html: `
+            <div class="lock-clock" style="margin-top:6px;">
+                <div class="time" style="font-size:2.1rem;">16:05</div>
+                <div class="date">Screen Locked • Shield Armed</div>
+            </div>
+            <div class="shield-overlay-ui">
+                <div style="color:#f87171;font-weight:700;font-size:0.78rem;letter-spacing:0.06em;margin-bottom:6px;">
+                    <i class="fas fa-shield-halved"></i> DEVICE PROTECTED
+                </div>
+                <div style="font-size:0.82rem;font-weight:600;color:white;">
+                    Power Menu &amp; Control Panel Blocked
+                </div>
+                <div style="font-size:0.72rem;color:#94a3b8;margin-top:6px;">
+                    Unlock device with PIN/Biometrics to shut down or toggle Quick Settings.
+                </div>
+            </div>
+            <div class="sim-console guard" style="margin-top:auto;">
+                <span class="tag">TAMPER LOGGED</span>
+                <div>Event: TAMPER_POWER_MENU • Action: Dismissed</div>
+            </div>
+        `
+    }
+];
+
+function setStoryStep(index) {
+    const clamped = Math.max(0, Math.min(storyStates.length - 1, index));
+    storySteps.forEach((el, idx) => el.classList.toggle('active', idx === clamped));
+    const state = storyStates[clamped];
+    if (storyPhone && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        storyPhone.style.transform = state.transform;
+    }
+    if (storyDndPill) storyDndPill.textContent = state.pill;
+    if (storyScreenContent) storyScreenContent.innerHTML = state.html;
+}
+
+storySteps.forEach((step) => {
+    step.addEventListener('click', () => setStoryStep(Number(step.dataset.step)));
+});
+
+const stepObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+            setStoryStep(Number(entry.target.dataset.step));
+        }
+    });
+}, { rootMargin: '-38% 0px -38% 0px', threshold: 0.1 });
+
+storySteps.forEach((step) => stepObserver.observe(step));
+setStoryStep(0);
+
+// Real Interactive 6-Step Tutorials
+const tutorialData = [
+    {
+        kicker: 'STEP 1 OF 6',
+        title: 'Install APK & Arm the Master Shield',
+        desc: 'Install Find My Phone v2.0, open the Shield tab, and confirm the Master Protection toggle at the top-right is armed. Add your emergency contact numbers in Settings.',
+        header: 'Shield Tab • Master Control',
+        label: 'Anti-Theft Shield Armed',
+        sub: 'Starts persistent ForegroundService & boot auto-recovery',
+        tip: 'Tip: Use the Contacts button in Settings to pick numbers directly from your phonebook.'
+    },
+    {
+        kicker: 'STEP 2 OF 6',
+        title: 'Grant Background Location & SMS Permissions',
+        desc: 'In Permissions & Guards, grant Precise Location and tap Background Location -> App Permissions -> Location -> "Allow all the time". Also grant SMS (Send, Receive & SIM).',
+        header: 'App Info -> Permissions -> Location',
+        label: 'Allow all the time + SMS',
+        sub: 'Required so GPS & Dual-SIM SMS work even while locked',
+        tip: 'Tip: On Dual-SIM phones, granting SIM permission lets Find My Phone retry across SIM slots automatically.'
+    },
+    {
+        kicker: 'STEP 3 OF 6',
+        title: 'Enable Notification Listener Access',
+        desc: 'Tap "Notification Listener Access" in Permissions & Guards and toggle Find My Phone ON. This enables keyword detection from WhatsApp, Instagram, Telegram, Messenger, and SMS.',
+        header: 'Settings -> Notification Access',
+        label: 'Find My Phone Listener',
+        sub: 'Reads incoming message titles, BigText & MessagingStyle lines',
+        tip: 'Note: Keep message content previews enabled in WhatsApp/Instagram if you use app locks.'
+    },
+    {
+        kicker: 'STEP 4 OF 6',
+        title: 'Activate Accessibility Lock Guard',
+        desc: 'Tap "Accessibility Lock Guard" in Permissions & Guards and enable "Find My Phone Lock Guard". Then customize Control Panel Lock and Power Menu Guard in the Lock Guard tab.',
+        header: 'Settings -> Accessibility -> Downloaded Apps',
+        label: 'Find My Phone Lock Guard',
+        sub: 'Blocks Quick Settings & Power Off menu while screen is locked',
+        tip: 'Optional: Keep "Block Power Menu Even When Unlocked" OFF so you can restart your phone normally when unlocked.'
+    },
+    {
+        kicker: 'STEP 5 OF 6',
+        title: 'Allow DND Override, Anti-Uninstall & Security PIN',
+        desc: 'Grant "Do Not Disturb Override" so emergency rings turn DND off automatically. In Lock Guard, set a 4–8 digit Security PIN and enable Device Admin anti-uninstall.',
+        header: 'Settings -> Do Not Disturb Access',
+        label: 'Do Not Disturb Override + PIN',
+        sub: 'Turns DND OFF on alarm & locks app settings with SHA-256 PIN',
+        tip: 'Tip: Enable "Require PIN to Stop Alarm" so nobody can silence your phone without your PIN.'
+    },
+    {
+        kicker: 'STEP 6 OF 6',
+        title: 'Run Live Self-Check in Diagnostics',
+        desc: 'Open Diagnostics & Testing from the Shield tab. Confirm every check shows OK, test your siren alarm, and tap "Run Full Locate Workflow" to verify SMS delivery.',
+        header: 'Find My Phone -> Diagnostics',
+        label: 'All 7 Guard Self-Checks OK',
+        sub: 'Verifies Accessibility, Listener Bound, DND, GPS & Carrier SMS',
+        tip: 'Tip: Disable Battery Optimization ("Unrestricted") so your OEM never sleeps the service.'
+    }
+];
+
+let currentTut = 0;
+const tutItems = Array.from(document.querySelectorAll('.tut-item'));
+const tutKicker = document.getElementById('tutKicker');
+const tutTitle = document.getElementById('tutTitle');
+const tutDesc = document.getElementById('tutDesc');
+const tutMockHeader = document.getElementById('tutMockHeader');
+const tutMockLabel = document.getElementById('tutMockLabel');
+const tutMockSub = document.getElementById('tutMockSub');
+const tutMockSwitch = document.getElementById('tutMockSwitch');
+const tutMockBadge = document.getElementById('tutMockBadge');
+const tutTip = document.getElementById('tutTip');
+const tutToggleRow = document.getElementById('tutToggleRow');
+const tutPrev = document.getElementById('tutPrev');
+const tutNext = document.getElementById('tutNext');
+
+function renderTutorial(index) {
+    currentTut = (index + tutorialData.length) % tutorialData.length;
+    const item = tutorialData[currentTut];
+    tutItems.forEach((btn, idx) => btn.classList.toggle('active', idx === currentTut));
+    tutKicker.textContent = item.kicker;
+    tutTitle.textContent = item.title;
+    tutDesc.textContent = item.desc;
+    tutMockHeader.innerHTML = `<i class="fas fa-gear"></i> ${item.header}`;
+    tutMockLabel.textContent = item.label;
+    tutMockSub.textContent = item.sub;
+    tutTip.textContent = item.tip;
+    tutMockSwitch.classList.add('on');
+    tutToggleRow?.setAttribute('aria-pressed', 'true');
+    tutMockBadge.textContent = 'Enabled';
+    tutMockBadge.className = 'ui-pill pill-green';
+}
+
+tutItems.forEach((btn) => {
+    btn.addEventListener('click', () => renderTutorial(Number(btn.dataset.tut)));
+});
+
+tutToggleRow?.addEventListener('click', () => {
+    const isOn = tutMockSwitch.classList.toggle('on');
+    tutToggleRow.setAttribute('aria-pressed', String(isOn));
+    tutMockBadge.textContent = isOn ? 'Enabled' : 'Disabled';
+    tutMockBadge.className = isOn ? 'ui-pill pill-green' : 'ui-pill pill-red';
+});
+
+tutPrev?.addEventListener('click', () => renderTutorial(currentTut - 1));
+tutNext?.addEventListener('click', () => renderTutorial(currentTut + 1));
+renderTutorial(0);
+
+// 3D Hover Tilt on Bento Cards
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+            if (window.innerWidth < 768) return;
+            const rect = card.getBoundingClientRect();
+            const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -10;
+            const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+            card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+        });
+        card.addEventListener('pointerleave', () => {
+            card.style.transform = '';
+        });
+    });
+}
+
+// Reveal on Scroll Observer
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+// Three.js WebGL 3D Security Scene (Graceful fallback if CDN unavailable)
+async function initThreeScene() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const canvas = document.getElementById('bg-canvas');
+    if (!canvas) return;
+
+    try {
+        const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.z = 8;
+
+        const group = new THREE.Group();
+        scene.add(group);
+
+        // Wireframe Security Shield Icosahedron
+        const shieldGeo = new THREE.IcosahedronGeometry(2.15, 1);
+        const shieldMat = new THREE.MeshBasicMaterial({
+            color: 0x38bdf8,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.22
+        });
+        const shieldMesh = new THREE.Mesh(shieldGeo, shieldMat);
+        group.add(shieldMesh);
+
+        // Inner Core
+        const coreGeo = new THREE.OctahedronGeometry(1.15, 0);
+        const coreMat = new THREE.MeshBasicMaterial({
+            color: 0x3b82f6,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.28
+        });
+        const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+        group.add(coreMesh);
+
+        // Orbiting Radar Rings
+        const ringGeo = new THREE.TorusGeometry(3.05, 0.015, 12, 96);
+        const ringMat = new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.32 });
+        const ring1 = new THREE.Mesh(ringGeo, ringMat);
+        ring1.rotation.x = Math.PI / 2.6;
+        group.add(ring1);
+
+        const ring2 = new THREE.Mesh(
+            new THREE.TorusGeometry(3.6, 0.012, 12, 96),
+            new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.18 })
+        );
+        ring2.rotation.y = Math.PI / 3;
+        group.add(ring2);
+
+        // Floating Signal Particles
+        const count = 420;
+        const positions = new Float32Array(count * 3);
+        for (let i = 0; i < count; i++) {
+            positions[i * 3] = (Math.random() - 0.5) * 22;
+            positions[i * 3 + 1] = (Math.random() - 0.5) * 16;
+            positions[i * 3 + 2] = (Math.random() - 0.5) * 12;
+        }
+        const particleGeo = new THREE.BufferGeometry();
+        particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const particleMat = new THREE.PointsMaterial({
+            color: 0x38bdf8,
+            size: 0.045,
+            transparent: true,
+            opacity: 0.55
+        });
+        const particles = new THREE.Points(particleGeo, particleMat);
+        scene.add(particles);
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        const clock = new THREE.Clock();
+        function animate() {
+            const t = clock.getElapsedTime();
+
+            // Scroll choreography for 3D scene
+            const targetX = Math.sin(scrollRatio * Math.PI * 2) * 1.4;
+            const targetY = -scrollRatio * 1.1;
+            group.position.x += (targetX - group.position.x) * 0.05;
+            group.position.y += (targetY - group.position.y) * 0.05;
+
+            shieldMesh.rotation.y = t * 0.18 + pointer.x * 0.35;
+            shieldMesh.rotation.x = t * 0.12 + pointer.y * 0.25;
+            coreMesh.rotation.y = -t * 0.3;
+            ring1.rotation.z = t * 0.22;
+            ring2.rotation.z = -t * 0.15;
+
+            particles.rotation.y = t * 0.03 + pointer.x * 0.08;
+            particles.rotation.x = pointer.y * 0.05;
+
+            renderer.render(scene, camera);
+            requestAnimationFrame(animate);
+        }
+        animate();
+    } catch (err) {
+        console.warn('WebGL 3D background fallback active:', err);
+    }
+}
+
+initThreeScene();
