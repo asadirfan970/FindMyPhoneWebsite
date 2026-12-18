@@ -389,6 +389,78 @@ const revealObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
+// Real App Screenshots Lightbox
+const screenshotsData = [
+    {
+        src: 'assets/screenshots/01-shield.png',
+        title: 'Shield Command Center',
+        desc: '100% Readiness Score, live service status, and Lock Screen Guard switches.'
+    },
+    {
+        src: 'assets/screenshots/02-lock-guard.png',
+        title: 'Lock Guard & Anti-Theft',
+        desc: 'Control Panel Lock, Power Menu Guard, Tamper Response, and Security PIN.'
+    },
+    {
+        src: 'assets/screenshots/03-permissions.png',
+        title: 'Permissions & Guards',
+        desc: 'Background Location, Dual-SIM SMS, Accessibility, Listener, and DND checks.'
+    },
+    {
+        src: 'assets/screenshots/04-diagnostics.png',
+        title: 'Diagnostics & Testing',
+        desc: 'Live 7-point self-check plus Alarm, GPS, SMS, and App Trigger testing.'
+    }
+];
+
+let activeShot = 0;
+const shotLightbox = document.getElementById('shotLightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxTitle = document.getElementById('lightboxTitle');
+const lightboxDesc = document.getElementById('lightboxDesc');
+const lightboxClose = document.getElementById('lightboxClose');
+const lightboxPrev = document.getElementById('lightboxPrev');
+const lightboxNext = document.getElementById('lightboxNext');
+
+function openShot(index) {
+    activeShot = (index + screenshotsData.length) % screenshotsData.length;
+    const item = screenshotsData[activeShot];
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.title;
+    lightboxTitle.textContent = item.title;
+    lightboxDesc.textContent = item.desc;
+    shotLightbox.classList.add('open');
+    shotLightbox.setAttribute('aria-hidden', 'false');
+}
+
+function closeLightbox() {
+    shotLightbox.classList.remove('open');
+    shotLightbox.setAttribute('aria-hidden', 'true');
+}
+
+document.querySelectorAll('.shot-card[data-shot]').forEach((card) => {
+    card.addEventListener('click', () => openShot(Number(card.dataset.shot)));
+    card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openShot(Number(card.dataset.shot));
+        }
+    });
+});
+
+lightboxClose?.addEventListener('click', closeLightbox);
+lightboxPrev?.addEventListener('click', () => openShot(activeShot - 1));
+lightboxNext?.addEventListener('click', () => openShot(activeShot + 1));
+shotLightbox?.addEventListener('click', (e) => {
+    if (e.target === shotLightbox) closeLightbox();
+});
+window.addEventListener('keydown', (e) => {
+    if (!shotLightbox?.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') openShot(activeShot - 1);
+    if (e.key === 'ArrowRight') openShot(activeShot + 1);
+});
+
 // Three.js WebGL 3D Security Scene (Graceful fallback if CDN unavailable)
 async function initThreeScene() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

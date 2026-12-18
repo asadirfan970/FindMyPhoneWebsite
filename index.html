@@ -25,6 +25,7 @@
 
             <nav class="nav-links" aria-label="Primary">
                 <a href="#experience">3D Experience</a>
+                <a href="#screenshots">Screenshots</a>
                 <a href="#tutorials">Real Tutorials</a>
                 <a href="#features">Security Suite</a>
                 <a href="#download">Download</a>
@@ -44,6 +45,7 @@
         </div>
         <div class="mobile-drawer" id="mobileDrawer">
             <a href="#experience">3D Scroll Experience</a>
+            <a href="#screenshots">Real App Screenshots</a>
             <a href="#tutorials">Interactive Tutorials</a>
             <a href="#features">Security Features</a>
             <a href="#download">Download APK</a>
@@ -223,6 +225,61 @@
             </div>
         </section>
 
+        <!-- REAL APP SCREENSHOTS SHOWCASE -->
+        <section class="section container" id="screenshots">
+            <div class="section-head reveal">
+                <span class="section-kicker">Real App UI • Captured on Pixel 8</span>
+                <h2>See the Actual Android App in Action</h2>
+                <p>Live screenshots captured directly from Find My Phone v2.0 running on Android — tap any screen to inspect full-size.</p>
+            </div>
+
+            <div class="screenshots-grid">
+                <article class="shot-card tilt-card reveal" data-shot="0" tabindex="0" role="button" aria-label="View Shield Dashboard screenshot">
+                    <div class="shot-frame">
+                        <img src="assets/screenshots/01-shield.png" alt="Find My Phone Shield Dashboard showing 100% readiness score and Lock Screen Guards" loading="lazy">
+                        <span class="shot-zoom-badge"><i class="fas fa-expand"></i></span>
+                    </div>
+                    <div class="shot-meta">
+                        <h3>Shield Command Center</h3>
+                        <p>100% readiness score, live guard status pills, and instant Lock Screen Guard toggles.</p>
+                    </div>
+                </article>
+
+                <article class="shot-card tilt-card reveal" data-shot="1" tabindex="0" role="button" aria-label="View Lock Guard screen screenshot">
+                    <div class="shot-frame">
+                        <img src="assets/screenshots/02-lock-guard.png" alt="Find My Phone Lock Guard and Anti-Theft controls for Control Panel and Power Menu" loading="lazy">
+                        <span class="shot-zoom-badge"><i class="fas fa-expand"></i></span>
+                    </div>
+                    <div class="shot-meta">
+                        <h3>Lock Guard &amp; Anti-Theft</h3>
+                        <p>Control Panel lock, Anti-Shutdown Power Menu guard, Tamper Alarm, and Security PIN.</p>
+                    </div>
+                </article>
+
+                <article class="shot-card tilt-card reveal" data-shot="2" tabindex="0" role="button" aria-label="View Permissions and Guards screenshot">
+                    <div class="shot-frame">
+                        <img src="assets/screenshots/03-permissions.png" alt="Find My Phone Permissions and Guards showing all runtime and special permissions granted" loading="lazy">
+                        <span class="shot-zoom-badge"><i class="fas fa-expand"></i></span>
+                    </div>
+                    <div class="shot-meta">
+                        <h3>Permissions &amp; Guards</h3>
+                        <p>Real-time checks for Background Location, Dual-SIM SMS, Accessibility, Listener &amp; DND.</p>
+                    </div>
+                </article>
+
+                <article class="shot-card tilt-card reveal" data-shot="3" tabindex="0" role="button" aria-label="View Diagnostics screen screenshot">
+                    <div class="shot-frame">
+                        <img src="assets/screenshots/04-diagnostics.png" alt="Find My Phone Diagnostics and Testing screen with all 7 self-checks OK" loading="lazy">
+                        <span class="shot-zoom-badge"><i class="fas fa-expand"></i></span>
+                    </div>
+                    <div class="shot-meta">
+                        <h3>Live Diagnostics</h3>
+                        <p>7-point self-check plus interactive Siren Alarm, GPS, SMS, and WhatsApp/IG simulation.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
         <!-- REAL INTERACTIVE TUTORIALS -->
         <section class="section container" id="tutorials">
             <div class="section-head reveal">
@@ -391,6 +448,25 @@
             </div>
         </div>
     </footer>
+
+    <div class="lightbox" id="shotLightbox" aria-hidden="true">
+        <div class="lightbox-inner">
+            <div class="lightbox-bar">
+                <div>
+                    <strong id="lightboxTitle" style="font-family:'Space Grotesk',sans-serif;">Screenshot</strong>
+                    <div id="lightboxDesc" style="font-size:0.82rem;color:var(--text-muted);"></div>
+                </div>
+                <button class="lightbox-close" id="lightboxClose" aria-label="Close Preview">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+            <img class="lightbox-img" id="lightboxImg" src="" alt="Screenshot preview">
+            <div class="lightbox-bar">
+                <button class="btn btn-glass" id="lightboxPrev"><i class="fas fa-arrow-left"></i> Prev</button>
+                <button class="btn btn-glass" id="lightboxNext">Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
 
     <script type="module" src="app.js"></script>
 </body>

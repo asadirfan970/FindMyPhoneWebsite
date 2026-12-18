@@ -901,6 +901,136 @@ main, header, footer {
     gap: 12px;
 }
 
+/* Real Screenshots Gallery */
+.screenshots-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.shot-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 16px;
+    backdrop-filter: blur(14px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    cursor: pointer;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    transform-style: preserve-3d;
+}
+
+.shot-card:hover {
+    transform: translateY(-6px) scale(1.015);
+    border-color: var(--border-bright);
+    box-shadow: 0 26px 56px rgba(2, 6, 23, 0.65), 0 0 32px rgba(56, 189, 248, 0.16);
+}
+
+.shot-frame {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #020617;
+    border: 2px solid rgba(148, 163, 184, 0.22);
+    aspect-ratio: 9 / 20;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.shot-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.shot-card:hover .shot-frame img {
+    transform: scale(1.025);
+}
+
+.shot-zoom-badge {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(5, 8, 20, 0.78);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: var(--cyan);
+    display: grid;
+    place-items: center;
+    font-size: 0.85rem;
+    opacity: 0.9;
+}
+
+.shot-meta h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+}
+
+.shot-meta p {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+}
+
+/* Lightbox Modal */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    background: rgba(3, 6, 16, 0.9);
+    backdrop-filter: blur(16px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.lightbox.open {
+    display: flex;
+}
+
+.lightbox-inner {
+    position: relative;
+    max-width: min(92vw, 440px);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.lightbox-img {
+    max-height: 78vh;
+    width: auto;
+    max-width: 100%;
+    border-radius: 26px;
+    border: 2px solid rgba(56, 189, 248, 0.45);
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+}
+
+.lightbox-bar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.lightbox-close {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+}
+
 /* Bento Grid */
 .bento-grid {
     display: grid;
@@ -1053,6 +1183,9 @@ footer {
     .bento-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .screenshots-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 768px) {
@@ -1079,6 +1212,11 @@ footer {
     }
     .bento-grid {
         grid-template-columns: 1fr;
+    }
+    .screenshots-grid {
+        grid-template-columns: 1fr;
+        max-width: 340px;
+        margin-inline: auto;
     }
     .phone-chassis, .story-phone {
         width: 280px;
