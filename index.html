@@ -225,58 +225,120 @@
             </div>
         </section>
 
-        <!-- REAL APP SCREENSHOTS SHOWCASE -->
+        <!-- REAL APP SCREENSHOTS 3D COVERFLOW SLIDER -->
         <section class="section container" id="screenshots">
             <div class="section-head reveal">
                 <span class="section-kicker">Real App UI • Captured on Pixel 8</span>
                 <h2>See the Actual Android App in Action</h2>
-                <p>Live screenshots captured directly from Find My Phone v2.0 running on Android — tap any screen to inspect full-size.</p>
+                <p>Swipe, drag, or click through live Find My Phone v2.0 screens in 3D space — tap the center device to inspect fullscreen.</p>
             </div>
 
-            <div class="screenshots-grid">
-                <article class="shot-card tilt-card reveal" data-shot="0" tabindex="0" role="button" aria-label="View Shield Dashboard screenshot">
-                    <div class="shot-frame">
-                        <img src="assets/screenshots/01-shield.png" alt="Find My Phone Shield Dashboard showing 100% readiness score and Lock Screen Guards" loading="lazy">
-                        <span class="shot-zoom-badge"><i class="fas fa-expand"></i></span>
-                    </div>
-                    <div class="shot-meta">
-                        <h3>Shield Command Center</h3>
-                        <p>100% readiness score, live guard status pills, and instant Lock Screen Guard toggles.</p>
-                    </div>
-                </article>
+            <div class="shot-showcase reveal" id="shotShowcase">
+                <div class="shot-aura" id="shotAura" aria-hidden="true"></div>
 
-                <article class="shot-card tilt-card reveal" data-shot="1" tabindex="0" role="button" aria-label="View Lock Guard screen screenshot">
-                    <div class="shot-frame">
-                        <img src="assets/screenshots/02-lock-guard.png" alt="Find My Phone Lock Guard and Anti-Theft controls for Control Panel and Power Menu" loading="lazy">
-                        <span class="shot-zoom-badge"><i class="fas fa-expand"></i></span>
+                <div class="shot-hud">
+                    <div class="shot-hud-left">
+                        <span class="shot-counter"><strong id="shotIndexDisplay">01</strong> <span>/ 04</span></span>
+                        <span class="shot-live-tag" id="shotBadge">SHIELD ENGINE</span>
                     </div>
-                    <div class="shot-meta">
-                        <h3>Lock Guard &amp; Anti-Theft</h3>
-                        <p>Control Panel lock, Anti-Shutdown Power Menu guard, Tamper Alarm, and Security PIN.</p>
+                    <div class="shot-hud-right">
+                        <span class="shot-swipe-hint"><i class="fas fa-hand-pointer"></i> Drag or Swipe</span>
+                        <button type="button" class="shot-play-btn" id="shotPlayToggle" aria-label="Pause auto-slide" aria-pressed="true">
+                            <i class="fas fa-pause"></i>
+                            <span>Auto</span>
+                        </button>
                     </div>
-                </article>
+                </div>
 
-                <article class="shot-card tilt-card reveal" data-shot="2" tabindex="0" role="button" aria-label="View Permissions and Guards screenshot">
-                    <div class="shot-frame">
-                        <img src="assets/screenshots/03-permissions.png" alt="Find My Phone Permissions and Guards showing all runtime and special permissions granted" loading="lazy">
-                        <span class="shot-zoom-badge"><i class="fas fa-expand"></i></span>
-                    </div>
-                    <div class="shot-meta">
-                        <h3>Permissions &amp; Guards</h3>
-                        <p>Real-time checks for Background Location, Dual-SIM SMS, Accessibility, Listener &amp; DND.</p>
-                    </div>
-                </article>
+                <div class="shot-slider-stage" id="shotStage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Find My Phone real app screenshots 3D slider">
+                    <button type="button" class="shot-nav shot-nav-prev" id="shotPrevBtn" aria-label="Previous screenshot">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
 
-                <article class="shot-card tilt-card reveal" data-shot="3" tabindex="0" role="button" aria-label="View Diagnostics screen screenshot">
-                    <div class="shot-frame">
-                        <img src="assets/screenshots/04-diagnostics.png" alt="Find My Phone Diagnostics and Testing screen with all 7 self-checks OK" loading="lazy">
-                        <span class="shot-zoom-badge"><i class="fas fa-expand"></i></span>
+                    <div class="shot-track" id="shotTrack">
+                        <article class="shot-slide" data-shot="0" tabindex="0" role="button" aria-label="Shield Command Center screenshot">
+                            <div class="shot-frame">
+                                <div class="shot-bezel-notch" aria-hidden="true"></div>
+                                <img src="assets/screenshots/01-shield.png" alt="Find My Phone Shield Dashboard showing 100% readiness score and Lock Screen Guards" loading="lazy" draggable="false">
+                                <span class="shot-zoom-badge"><i class="fas fa-expand"></i></span>
+                            </div>
+                        </article>
+
+                        <article class="shot-slide" data-shot="1" tabindex="0" role="button" aria-label="Lock Guard and Anti-Theft screenshot">
+                            <div class="shot-frame">
+                                <div class="shot-bezel-notch" aria-hidden="true"></div>
+                                <img src="assets/screenshots/02-lock-guard.png" alt="Find My Phone Lock Guard and Anti-Theft controls for Control Panel and Power Menu" loading="lazy" draggable="false">
+                                <span class="shot-zoom-badge"><i class="fas fa-expand"></i></span>
+                            </div>
+                        </article>
+
+                        <article class="shot-slide" data-shot="2" tabindex="0" role="button" aria-label="Permissions and Guards screenshot">
+                            <div class="shot-frame">
+                                <div class="shot-bezel-notch" aria-hidden="true"></div>
+                                <img src="assets/screenshots/03-permissions.png" alt="Find My Phone Permissions and Guards showing all runtime and special permissions granted" loading="lazy" draggable="false">
+                                <span class="shot-zoom-badge"><i class="fas fa-expand"></i></span>
+                            </div>
+                        </article>
+
+                        <article class="shot-slide" data-shot="3" tabindex="0" role="button" aria-label="Live Diagnostics screenshot">
+                            <div class="shot-frame">
+                                <div class="shot-bezel-notch" aria-hidden="true"></div>
+                                <img src="assets/screenshots/04-diagnostics.png" alt="Find My Phone Diagnostics and Testing screen with all 7 self-checks OK" loading="lazy" draggable="false">
+                                <span class="shot-zoom-badge"><i class="fas fa-expand"></i></span>
+                            </div>
+                        </article>
                     </div>
-                    <div class="shot-meta">
-                        <h3>Live Diagnostics</h3>
-                        <p>7-point self-check plus interactive Siren Alarm, GPS, SMS, and WhatsApp/IG simulation.</p>
+
+                    <button type="button" class="shot-nav shot-nav-next" id="shotNextBtn" aria-label="Next screenshot">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <div class="shot-caption-bar">
+                    <div class="shot-caption-text">
+                        <h3 id="shotActiveTitle">Shield Command Center</h3>
+                        <p id="shotActiveDesc">100% Readiness Score, live service status, and instant Lock Screen Guard toggles.</p>
                     </div>
-                </article>
+                    <button type="button" class="btn btn-glass shot-inspect-btn" id="shotInspectBtn">
+                        <i class="fas fa-expand"></i>
+                        <span>Inspect Fullscreen</span>
+                    </button>
+                </div>
+
+                <div class="shot-progress-track" aria-hidden="true">
+                    <div class="shot-progress-bar" id="shotProgressBar"></div>
+                </div>
+
+                <div class="shot-dock" role="tablist" aria-label="Select screenshot">
+                    <button type="button" class="shot-dock-btn active" data-shot="0" role="tab" aria-selected="true">
+                        <img src="assets/screenshots/01-shield.png" alt="" loading="lazy">
+                        <span class="shot-dock-meta">
+                            <strong>01</strong>
+                            <small>Shield</small>
+                        </span>
+                    </button>
+                    <button type="button" class="shot-dock-btn" data-shot="1" role="tab" aria-selected="false">
+                        <img src="assets/screenshots/02-lock-guard.png" alt="" loading="lazy">
+                        <span class="shot-dock-meta">
+                            <strong>02</strong>
+                            <small>Lock Guard</small>
+                        </span>
+                    </button>
+                    <button type="button" class="shot-dock-btn" data-shot="2" role="tab" aria-selected="false">
+                        <img src="assets/screenshots/03-permissions.png" alt="" loading="lazy">
+                        <span class="shot-dock-meta">
+                            <strong>03</strong>
+                            <small>Permissions</small>
+                        </span>
+                    </button>
+                    <button type="button" class="shot-dock-btn" data-shot="3" role="tab" aria-selected="false">
+                        <img src="assets/screenshots/04-diagnostics.png" alt="" loading="lazy">
+                        <span class="shot-dock-meta">
+                            <strong>04</strong>
+                            <small>Diagnostics</small>
+                        </span>
+                    </button>
+                </div>
             </div>
         </section>
 

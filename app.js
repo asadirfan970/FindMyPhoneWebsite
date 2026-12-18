@@ -400,31 +400,60 @@ const revealObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
-// Real App Screenshots Lightbox
+// Real App Screenshots 3D Coverflow Slider & Lightbox
 const screenshotsData = [
     {
         src: 'assets/screenshots/01-shield.png',
+        badge: 'SHIELD ENGINE',
+        glow: 'rgba(56, 189, 248, 0.34)',
         title: 'Shield Command Center',
         desc: '100% Readiness Score, live service status, and Lock Screen Guard switches.'
     },
     {
         src: 'assets/screenshots/02-lock-guard.png',
+        badge: 'ANTI-THEFT GUARD',
+        glow: 'rgba(16, 185, 129, 0.32)',
         title: 'Lock Guard & Anti-Theft',
         desc: 'Control Panel Lock, Power Menu Guard, Tamper Response, and Security PIN.'
     },
     {
         src: 'assets/screenshots/03-permissions.png',
+        badge: 'FULL GUARD MATRIX',
+        glow: 'rgba(99, 102, 241, 0.34)',
         title: 'Permissions & Guards',
         desc: 'Background Location, Dual-SIM SMS, Accessibility, Listener, and DND checks.'
     },
     {
         src: 'assets/screenshots/04-diagnostics.png',
+        badge: '7-POINT TELEMETRY',
+        glow: 'rgba(244, 63, 94, 0.30)',
         title: 'Diagnostics & Testing',
         desc: 'Live 7-point self-check plus Alarm, GPS, SMS, and App Trigger testing.'
     }
 ];
 
+const shotShowcase = document.getElementById('shotShowcase');
+const shotStage = document.getElementById('shotStage');
+const shotSlides = Array.from(document.querySelectorAll('.shot-slide[data-shot]'));
+const shotDockBtns = Array.from(document.querySelectorAll('.shot-dock-btn[data-shot]'));
+const shotPrevBtn = document.getElementById('shotPrevBtn');
+const shotNextBtn = document.getElementById('shotNextBtn');
+const shotPlayToggle = document.getElementById('shotPlayToggle');
+const shotInspectBtn = document.getElementById('shotInspectBtn');
+const shotIndexDisplay = document.getElementById('shotIndexDisplay');
+const shotBadge = document.getElementById('shotBadge');
+const shotActiveTitle = document.getElementById('shotActiveTitle');
+const shotActiveDesc = document.getElementById('shotActiveDesc');
+const shotProgressBar = document.getElementById('shotProgressBar');
+
 let activeShot = 0;
+let sliderAutoPlay = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let sliderHoverPaused = false;
+let sliderDragOffset = 0;
+let dragMoved = false;
+let autoProgressStart = performance.now();
+const AUTO_SLIDE_MS = 4600;
+
 const shotLightbox = document.getElementById('shotLightbox');
 const lightboxImg = document.getElementById('lightboxImg');
 const lightboxTitle = document.getElementById('lightboxTitle');
@@ -433,31 +462,223 @@ const lightboxClose = document.getElementById('lightboxClose');
 const lightboxPrev = document.getElementById('lightboxPrev');
 const lightboxNext = document.getElementById('lightboxNext');
 
+function getCircularOffset(index, activeIndex, total) {
+    let diff = index - activeIndex;
+    if (diff > total / 2) diff -= total;
+    if (diff < -total / 2) diff += total;
+    return diff;
+}
+
+function getStageSpacing() {
+    const w = window.innerWidth;
+    if (w <= 480) return { xStep: 132, zStep: 145, rotY: 36, farScale: 0.72 };
+    if (w <= 768) return { xStep: 165, zStep: 170, rotY: 38, farScale: 0.74 };
+    if (w <= 1024) return { xStep: 215, zStep: 190, rotY: 36, farScale: 0.72 };
+    return { xStep: 265, zStep: 210, rotY: 34, farScale: 0.7 };
+}
+
+function renderShotSlider() {
+    if (!shotSlides.length) return;
+    const total = shotSlides.length;
+    const { xStep, zStep, rotY, farScale } = getStageSpacing();
+    const dragNorm = Math.max(-0.9, Math.min(0.9, sliderDragOffset / xStep));
+
+    shotSlides.forEach((slide, idx) => {
+        const rawOffset = getCircularOffset(idx, activeShot, total) + dragNorm;
+        const abs = Math.abs(rawOffset);
+        const sign = rawOffset === 0 ? 0 : Math.sign(rawOffset);
+
+        let tx;
+        let tz;
+        let ry;
+        let sc;
+        let opacity;
+        let blurPx;
+
+        if (abs <= 1.2) {
+            tx = rawOffset * xStep;
+            tz = -abs * zStep;
+            ry = -rawOffset * rotY;
+            sc = 1 - abs * 0.16;
+            opacity = 1 - abs * 0.24;
+            blurPx = 0;
+        } else {
+            tx = sign * (xStep * 1.38);
+            tz = -zStep * 1.85;
+            ry = -sign * 48;
+            sc = farScale;
+            opacity = 0.26;
+            blurPx = 1.5;
+        }
+
+        slide.style.transform = `translate3d(${tx.toFixed(1)}px, 0px, ${tz.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
+        slide.style.opacity = opacity.toFixed(2);
+        slide.style.filter = blurPx > 0 ? `blur(${blurPx}px) brightness(0.75)` : `brightness(${(1 - abs * 0.14).toFixed(2)})`;
+        slide.style.zIndex = String(30 - Math.round(abs * 10));
+        slide.classList.toggle('is-active', idx === activeShot);
+    });
+
+    const item = screenshotsData[activeShot];
+    if (item && shotShowcase) {
+        shotShowcase.style.setProperty('--shot-glow', item.glow);
+        if (shotIndexDisplay) shotIndexDisplay.textContent = `0${activeShot + 1}`;
+        if (shotBadge) shotBadge.textContent = item.badge;
+        if (shotActiveTitle) shotActiveTitle.textContent = item.title;
+        if (shotActiveDesc) shotActiveDesc.textContent = item.desc;
+    }
+
+    shotDockBtns.forEach((btn, idx) => {
+        const isActive = idx === activeShot;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+    });
+}
+
+function goToShot(nextIdx) {
+    const total = screenshotsData.length;
+    activeShot = (nextIdx + total) % total;
+    sliderDragOffset = 0;
+    autoProgressStart = performance.now();
+    if (shotProgressBar) shotProgressBar.style.width = '0%';
+    renderShotSlider();
+}
+
 function openShot(index) {
     activeShot = (index + screenshotsData.length) % screenshotsData.length;
     const item = screenshotsData[activeShot];
+    if (!item || !shotLightbox) return;
     lightboxImg.src = item.src;
     lightboxImg.alt = item.title;
     lightboxTitle.textContent = item.title;
     lightboxDesc.textContent = item.desc;
     shotLightbox.classList.add('open');
     shotLightbox.setAttribute('aria-hidden', 'false');
+    renderShotSlider();
 }
 
 function closeLightbox() {
-    shotLightbox.classList.remove('open');
-    shotLightbox.setAttribute('aria-hidden', 'true');
+    shotLightbox?.classList.remove('open');
+    shotLightbox?.setAttribute('aria-hidden', 'true');
+    autoProgressStart = performance.now();
 }
 
-document.querySelectorAll('.shot-card[data-shot]').forEach((card) => {
-    card.addEventListener('click', () => openShot(Number(card.dataset.shot)));
-    card.addEventListener('keydown', (e) => {
+shotSlides.forEach((slide) => {
+    const idx = Number(slide.dataset.shot);
+    slide.addEventListener('click', () => {
+        if (dragMoved) return;
+        if (idx === activeShot) openShot(idx);
+        else goToShot(idx);
+    });
+    slide.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            openShot(Number(card.dataset.shot));
+            if (idx === activeShot) openShot(idx);
+            else goToShot(idx);
         }
     });
 });
+
+shotDockBtns.forEach((btn) => {
+    btn.addEventListener('click', () => goToShot(Number(btn.dataset.shot)));
+});
+
+shotPrevBtn?.addEventListener('click', () => goToShot(activeShot - 1));
+shotNextBtn?.addEventListener('click', () => goToShot(activeShot + 1));
+shotInspectBtn?.addEventListener('click', () => openShot(activeShot));
+
+if (shotPlayToggle) {
+    const syncPlayBtn = () => {
+        shotPlayToggle.setAttribute('aria-pressed', String(sliderAutoPlay));
+        shotPlayToggle.setAttribute('aria-label', sliderAutoPlay ? 'Pause auto-slide' : 'Resume auto-slide');
+        shotPlayToggle.innerHTML = sliderAutoPlay
+            ? '<i class="fas fa-pause"></i><span>Auto</span>'
+            : '<i class="fas fa-play"></i><span>Paused</span>';
+    };
+    syncPlayBtn();
+    shotPlayToggle.addEventListener('click', () => {
+        sliderAutoPlay = !sliderAutoPlay;
+        autoProgressStart = performance.now();
+        if (!sliderAutoPlay && shotProgressBar) shotProgressBar.style.width = '0%';
+        syncPlayBtn();
+    });
+}
+
+if (shotShowcase) {
+    shotShowcase.addEventListener('mouseenter', () => { sliderHoverPaused = true; });
+    shotShowcase.addEventListener('mouseleave', () => {
+        sliderHoverPaused = false;
+        autoProgressStart = performance.now();
+    });
+}
+
+if (shotStage) {
+    let pointerDown = false;
+    let startX = 0;
+
+    shotStage.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.shot-nav')) return;
+        pointerDown = true;
+        dragMoved = false;
+        startX = e.clientX;
+        sliderDragOffset = 0;
+        shotSlides.forEach((s) => { s.style.transitionDuration = '0s'; });
+    });
+
+    window.addEventListener('pointermove', (e) => {
+        if (!pointerDown) return;
+        sliderDragOffset = e.clientX - startX;
+        if (Math.abs(sliderDragOffset) > 10) dragMoved = true;
+        renderShotSlider();
+    });
+
+    const finishDrag = () => {
+        if (!pointerDown) return;
+        pointerDown = false;
+        shotSlides.forEach((s) => { s.style.transitionDuration = ''; });
+        const dx = sliderDragOffset;
+        sliderDragOffset = 0;
+        if (dx < -48) {
+            goToShot(activeShot + 1);
+        } else if (dx > 48) {
+            goToShot(activeShot - 1);
+        } else {
+            renderShotSlider();
+        }
+        setTimeout(() => { dragMoved = false; }, 0);
+    };
+
+    window.addEventListener('pointerup', finishDrag);
+    window.addEventListener('pointercancel', finishDrag);
+
+    shotStage.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            goToShot(activeShot + 1);
+        } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            goToShot(activeShot - 1);
+        }
+    });
+}
+
+function tickShotAutoPlay(now) {
+    const lightboxOpen = shotLightbox?.classList.contains('open');
+    if (sliderAutoPlay && !sliderHoverPaused && !lightboxOpen && !document.hidden) {
+        const elapsed = now - autoProgressStart;
+        const pct = Math.min(100, (elapsed / AUTO_SLIDE_MS) * 100);
+        if (shotProgressBar) shotProgressBar.style.width = `${pct.toFixed(1)}%`;
+        if (elapsed >= AUTO_SLIDE_MS) {
+            goToShot(activeShot + 1);
+        }
+    } else {
+        autoProgressStart = now - ((parseFloat(shotProgressBar?.style.width || '0') / 100) * AUTO_SLIDE_MS);
+    }
+    requestAnimationFrame(tickShotAutoPlay);
+}
+
+renderShotSlider();
+window.addEventListener('resize', renderShotSlider, { passive: true });
+requestAnimationFrame(tickShotAutoPlay);
 
 lightboxClose?.addEventListener('click', closeLightbox);
 lightboxPrev?.addEventListener('click', () => openShot(activeShot - 1));
