@@ -151,62 +151,31 @@
             </div>
         </section>
 
-        <!-- SCROLL TO EXPERIENCE: 3D STORYTELLING -->
+        <!-- SCROLL TO EXPERIENCE: FULL-PHONE CINEMA -->
         <section class="section container" id="experience">
             <div class="section-head reveal">
                 <span class="section-kicker">Scroll To Experience</span>
-                <h2>See Every Defense Layer React in Real Time</h2>
-                <p>Scroll through the four real-world scenarios below and watch the 3D device morph through detection, DND override, GPS SMS recovery, and lock-screen tamper defense.</p>
+                <h2>Watch Every Defense Layer Inside the Device</h2>
+                <p>Keep scrolling — the phone steps through universal message detection, DND override siren, multi-provider GPS + Dual-SIM SMS, and lock-screen tamper protection.</p>
             </div>
 
-            <div class="scrolly-grid">
-                <div class="scrolly-steps">
-                    <article class="story-step active" data-step="0">
-                        <div class="step-badge"><i class="fas fa-satellite-dish"></i> 01 • UNIVERSAL TRIGGER</div>
-                        <h3>Trigger From Any Messaging App</h3>
-                        <p>Send your secret keyword from WhatsApp, Instagram, Telegram, Messenger, or standard SMS. <code>NotificationListener</code> extracts <code>MessagingStyle</code>, <code>BigText</code>, and inbox lines — backed up by <code>SmsTriggerReceiver</code>.</p>
-                        <div class="story-tags">
-                            <span class="story-tag">WhatsApp / IG / TG</span>
-                            <span class="story-tag">Direct SMS Fallback</span>
-                            <span class="story-tag">5s Debounce Lock</span>
+            <div class="scrolly-cinema" id="scrollyCinema">
+                <div class="scrolly-viewport">
+                    <div class="scrolly-rail-wrap">
+                        <div class="scrolly-rail" role="tablist" aria-label="Experience layers">
+                            <button type="button" class="scrolly-pill active" data-step="0"><span>01</span> Trigger</button>
+                            <button type="button" class="scrolly-pill" data-step="1"><span>02</span> DND Siren</button>
+                            <button type="button" class="scrolly-pill" data-step="2"><span>03</span> GPS &amp; SMS</button>
+                            <button type="button" class="scrolly-pill" data-step="3"><span>04</span> Lock Guard</button>
                         </div>
-                    </article>
-
-                    <article class="story-step" data-step="1">
-                        <div class="step-badge"><i class="fas fa-volume-high"></i> 02 • AUTO DND OFF + SIREN</div>
-                        <h3>Turns Do Not Disturb Off &amp; Blasts Max Volume</h3>
-                        <p>Even if your phone is in DND or silent mode, dual-channel policy calls turn DND OFF, raise Alarm &amp; Ring volumes to 100%, pulse continuous vibration, and show an un-backable lock-screen siren.</p>
-                        <div class="story-tags">
-                            <span class="story-tag">DND Auto-Off</span>
-                            <span class="story-tag">Full-Screen Intent</span>
-                            <span class="story-tag">Optional PIN to Stop</span>
+                        <div class="scrolly-progress-track" aria-hidden="true">
+                            <div class="scrolly-progress-fill" id="scrollyProgressFill"></div>
                         </div>
-                    </article>
-
-                    <article class="story-step" data-step="2">
-                        <div class="step-badge"><i class="fas fa-location-dot"></i> 03 • MULTI-PROVIDER GPS + DUAL-SIM SMS</div>
-                        <h3>Fast Parallel Location &amp; Verified Carrier SMS</h3>
-                        <p>Acquires a WakeLock immediately, races Google Fused Location and native GPS/Network providers in 14 seconds, falls back to freshest cached fix, and dispatches a single-part GSM-7 Maps SMS across active SIMs.</p>
-                        <div class="story-tags">
-                            <span class="story-tag">14s Parallel Fix</span>
-                            <span class="story-tag">Dual-SIM Retry</span>
-                            <span class="story-tag">Battery % Included</span>
+                        <div class="scrolly-live-caption" id="scrollyLiveTitle">
+                            01 / 04 • Trigger from WhatsApp, Instagram, Telegram &amp; SMS
                         </div>
-                    </article>
+                    </div>
 
-                    <article class="story-step" data-step="3">
-                        <div class="step-badge"><i class="fas fa-lock"></i> 04 • LOCK SCREEN TAMPER GUARD</div>
-                        <h3>Blocks Control Panel &amp; Power Menu When Locked</h3>
-                        <p>If someone tries to pull down Quick Settings to enable Airplane Mode or holds Power to shut down the phone while locked, <code>AntiTheftAccessibilityService</code> dismisses it instantly and logs the attempt.</p>
-                        <div class="story-tags">
-                            <span class="story-tag">Quick Settings Lock</span>
-                            <span class="story-tag">Anti-Shutdown Guard</span>
-                            <span class="story-tag">Device Admin Lock</span>
-                        </div>
-                    </article>
-                </div>
-
-                <div class="scrolly-sticky">
                     <div class="phone-chassis story-phone" id="storyPhone">
                         <div class="phone-screen">
                             <div class="phone-glare"></div>
@@ -214,7 +183,7 @@
                                 <span>16:05</span>
                                 <span class="phone-camera"></span>
                                 <div class="status-icons">
-                                    <span class="dnd-pill off" id="storyDndPill">SHIELD ON</span>
+                                    <span class="dnd-pill off" id="storyDndPill">LISTENING</span>
                                     <i class="fas fa-wifi"></i>
                                 </div>
                             </div>
@@ -233,7 +202,7 @@
                 <p>Swipe, drag, or click through live Find My Phone v2.0 screens in 3D space — tap the center device to inspect fullscreen.</p>
             </div>
 
-            <div class="shot-showcase reveal" id="shotShowcase">
+            <div class="shot-showcase" id="shotShowcase">
                 <div class="shot-aura" id="shotAura" aria-hidden="true"></div>
 
                 <div class="shot-hud">

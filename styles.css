@@ -594,88 +594,98 @@ main, header, footer {
     font-size: 1.03rem;
 }
 
-/* Scroll-to-Experience Scrollytelling */
-.scrolly-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: 32px;
-    align-items: start;
+/* Scroll-to-Experience Full-Phone Cinema */
+.scrolly-cinema {
+    position: relative;
+    height: 290vh;
 }
 
-.scrolly-steps {
+.scrolly-viewport {
+    position: sticky;
+    top: 76px;
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 16px;
-    padding-bottom: 240px;
+    perspective: 1600px;
 }
 
-.story-step {
-    padding: 20px 22px;
-    border-radius: var(--radius-lg);
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    backdrop-filter: blur(14px);
-    opacity: 0.58;
-    transform: translateX(-6px) scale(0.99);
-    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    cursor: pointer;
-}
-
-.story-step.active {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-    border-color: var(--border-bright);
-    box-shadow: 0 20px 48px rgba(2, 6, 23, 0.55), 0 0 32px rgba(56, 189, 248, 0.14);
-}
-
-.step-badge {
-    display: inline-flex;
+.scrolly-rail-wrap {
+    width: min(560px, 100%);
+    display: flex;
+    flex-direction: column;
     align-items: center;
     gap: 8px;
-    font-size: 0.76rem;
-    font-weight: 700;
-    color: var(--cyan);
-    margin-bottom: 6px;
 }
 
-.story-step h3 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 1.25rem;
-    margin-bottom: 8px;
-}
-
-.story-step p {
-    color: var(--text-muted);
-    font-size: 0.92rem;
-    margin-bottom: 12px;
-}
-
-.story-tags {
-    display: flex;
-    flex-wrap: wrap;
+.scrolly-rail {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
-}
-
-.story-tag {
-    font-size: 0.75rem;
-    padding: 4px 10px;
+    width: 100%;
+    padding: 6px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.06);
-    color: #cbd5e1;
+    background: rgba(13, 21, 42, 0.82);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(12px);
 }
 
-.scrolly-sticky {
-    position: sticky;
-    top: 84px;
-    align-self: start;
-    display: flex;
+.scrolly-pill {
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-    perspective: 1400px;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.scrolly-pill span {
+    color: var(--cyan);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+}
+
+.scrolly-pill.active {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: rgba(56, 189, 248, 0.45);
+    color: var(--text);
+}
+
+.scrolly-progress-track {
+    width: 88%;
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+.scrolly-progress-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--cyan), var(--primary));
+    transition: width 0.12s linear;
+}
+
+.scrolly-live-caption {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    text-align: center;
+    font-weight: 500;
 }
 
 .story-phone {
-    width: 300px;
-    height: min(560px, calc(100vh - 112px));
+    width: 348px;
+    height: min(675px, calc(100vh - 155px));
     transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -684,8 +694,24 @@ main, header, footer {
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
     padding: 14px;
+    overflow: hidden;
+}
+
+.story-ui.step-anim {
+    animation: storyFadeSlide 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes storyFadeSlide {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 .ui-card {
@@ -1014,20 +1040,19 @@ main, header, footer {
 
 .shot-slider-stage {
     position: relative;
+    z-index: 6;
     height: 560px;
-    perspective: 1400px;
-    perspective-origin: 50% 48%;
     overflow: hidden;
     touch-action: pan-y;
     user-select: none;
     outline: none;
+    transform: translateZ(0);
 }
 
 .shot-track {
     position: relative;
     width: 100%;
     height: 100%;
-    transform-style: preserve-3d;
 }
 
 .shot-slide {
@@ -1037,9 +1062,10 @@ main, header, footer {
     width: 248px;
     margin-left: -124px;
     margin-top: -252px;
-    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
     cursor: pointer;
-    will-change: transform, opacity, filter;
+    will-change: transform, opacity;
     transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, filter 0.55s ease;
 }
 
@@ -1448,76 +1474,16 @@ footer {
         justify-content: center;
         margin-inline: auto;
     }
-    .scrolly-grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
+    .scrolly-cinema {
+        height: 250vh;
     }
-    .scrolly-steps {
-        padding-bottom: 0;
-    }
-    .scrolly-sticky {
-        position: sticky;
+    .scrolly-viewport {
         top: 66px;
-        z-index: 30;
-        order: -1;
-        padding: 8px 0 18px;
-        background: linear-gradient(180deg, rgba(5, 8, 20, 0.96) 76%, rgba(5, 8, 20, 0) 100%);
+        gap: 12px;
     }
     .story-phone {
-        width: 278px;
-        height: 372px;
-    }
-    .story-phone .phone-chassis,
-    .story-phone .phone-screen {
-        border-radius: 30px;
-    }
-    .story-phone .phone-statusbar {
-        padding: 8px 14px 4px;
-        font-size: 0.64rem;
-    }
-    .story-phone .story-ui {
-        padding: 8px 10px;
-        gap: 6px;
-        overflow: hidden;
-    }
-    .story-phone .ui-card,
-    .story-phone .sim-notif {
-        padding: 8px 10px;
-        border-radius: 12px;
-    }
-    .story-phone .alarm-ring-ui {
-        padding: 8px 10px;
-        gap: 5px;
-        border-radius: 16px;
-        font-size: 0.72rem;
-    }
-    .story-phone .siren-circle {
-        width: 34px;
-        height: 34px;
-        font-size: 0.9rem;
-        box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.16);
-    }
-    .story-phone .lock-clock {
-        margin-top: 0;
-    }
-    .story-phone .lock-clock .time {
-        font-size: 1.3rem !important;
-    }
-    .story-phone .lock-clock .date {
-        font-size: 0.68rem;
-        margin-top: 2px;
-    }
-    .story-phone .shield-overlay-ui {
-        padding: 8px 10px;
-        border-radius: 14px;
-    }
-    .story-phone .sim-console {
-        padding: 7px 9px;
-        font-size: 0.62rem;
-        border-radius: 12px;
-    }
-    .story-phone .map-radar {
-        height: 82px;
+        width: min(322px, 86vw);
+        height: min(600px, calc(100vh - 154px));
     }
     .tutorial-shell {
         grid-template-columns: 1fr;
@@ -1620,8 +1586,16 @@ footer {
         height: 540px;
     }
     .story-phone {
-        width: 274px;
-        height: 366px;
+        width: min(312px, 86vw);
+        height: min(565px, calc(100vh - 150px));
+    }
+    .scrolly-rail {
+        gap: 4px;
+        padding: 4px;
+    }
+    .scrolly-pill {
+        padding: 7px 4px;
+        font-size: 0.7rem;
     }
     .hero-metrics {
         grid-template-columns: 1fr;
@@ -1641,8 +1615,8 @@ footer {
         height: 500px;
     }
     .story-phone {
-        width: 258px;
-        height: 356px;
+        width: min(296px, 88vw);
+        height: min(525px, calc(100vh - 144px));
     }
     .btn-lg {
         width: 100%;

@@ -126,31 +126,40 @@ document.querySelectorAll('.chip-btn[data-sim]').forEach((btn) => {
 });
 applyHeroSim('alarm');
 
-// Scroll-to-Experience Scrollytelling Phone
-const storySteps = Array.from(document.querySelectorAll('.story-step'));
+// Scroll-to-Experience Full-Phone Cinema
+const scrollyCinema = document.getElementById('scrollyCinema');
+const scrollyPills = Array.from(document.querySelectorAll('.scrolly-pill[data-step]'));
+const scrollyProgressFill = document.getElementById('scrollyProgressFill');
+const scrollyLiveTitle = document.getElementById('scrollyLiveTitle');
 const storyPhone = document.getElementById('storyPhone');
 const storyDndPill = document.getElementById('storyDndPill');
 const storyScreenContent = document.getElementById('storyScreenContent');
+let currentStoryStep = -1;
 
 const storyStates = [
     {
-        transform: 'rotateY(-12deg) rotateX(6deg)',
+        transform: 'rotateY(-9deg) rotateX(4deg)',
         pill: 'LISTENING',
+        caption: '01 / 04 • Trigger from WhatsApp, Instagram, Telegram & SMS',
         html: `
             <div class="ui-card">
                 <div class="ui-card-title">
                     <span><i class="fas fa-shield-halved" style="color:#38bdf8;"></i> Universal Listener</span>
                     <span class="ui-pill pill-blue">ALL APPS</span>
                 </div>
-                <div style="font-size:0.78rem;color:#94a3b8;">Monitoring WhatsApp, Instagram, Telegram, Messenger &amp; SMS PDUs</div>
+                <div style="font-size:0.78rem;color:#94a3b8;">Extracts <code>MessagingStyle</code>, <code>BigText</code> &amp; SMS PDUs from any app</div>
+            </div>
+            <div class="sim-notif" style="margin-top:0;">
+                <div class="sim-notif-head"><span><i class="fab fa-whatsapp"></i> WhatsApp</span><span>just now</span></div>
+                <div class="sim-notif-body"><strong>Mom:</strong> "ASAD ring now"</div>
             </div>
             <div class="sim-notif" style="margin-top:0;">
                 <div class="sim-notif-head"><span><i class="fab fa-instagram"></i> Instagram DM</span><span>just now</span></div>
                 <div class="sim-notif-body"><strong>asad_friend:</strong> "FINDME lost phone!"</div>
             </div>
             <div class="sim-notif" style="margin-top:0;border-color:rgba(16,185,129,0.4);">
-                <div class="sim-notif-head" style="color:#34d399;"><span><i class="fab fa-telegram"></i> Telegram</span><span>just now</span></div>
-                <div class="sim-notif-body"><strong>Backup:</strong> "ASAD ring now"</div>
+                <div class="sim-notif-head" style="color:#34d399;"><span><i class="fab fa-telegram"></i> Telegram</span><span>2s ago</span></div>
+                <div class="sim-notif-body"><strong>Backup:</strong> Keyword verified via TriggerEngine</div>
             </div>
             <div class="sim-console locate" style="margin-top:auto;">
                 <span class="tag">TRIGGER ENGINE MATCHED</span>
@@ -159,68 +168,84 @@ const storyStates = [
         `
     },
     {
-        transform: 'rotateY(10deg) rotateX(4deg)',
+        transform: 'rotateY(8deg) rotateX(3deg)',
         pill: 'DND OFF',
+        caption: '02 / 04 • Auto DND Off + Full-Volume Lock-Screen Siren',
         html: `
             <div class="alarm-ring-ui">
                 <div class="siren-circle"><i class="fas fa-volume-high"></i></div>
                 <div>
-                    <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;">EMERGENCY ALARM</div>
-                    <div style="font-size:0.76rem;opacity:0.9;margin-top:4px;">Keyword "ASAD" from WhatsApp</div>
+                    <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.18rem;">EMERGENCY ALARM</div>
+                    <div style="font-size:0.78rem;opacity:0.92;margin-top:4px;">Keyword "ASAD" triggered from WhatsApp</div>
                 </div>
-                <div style="width:100%;background:rgba(0,0,0,0.28);border-radius:12px;padding:10px;font-size:0.74rem;">
-                    <div><i class="fas fa-check-circle"></i> DND Forced OFF</div>
-                    <div><i class="fas fa-check-circle"></i> Alarm + Ring Volume 100%</div>
-                    <div><i class="fas fa-lock"></i> Back Gesture Blocked</div>
+                <div style="width:100%;background:rgba(0,0,0,0.3);border-radius:14px;padding:12px;font-size:0.76rem;text-align:left;display:grid;gap:6px;">
+                    <div><i class="fas fa-check-circle"></i> Dual-Channel DND Policy Forced OFF</div>
+                    <div><i class="fas fa-check-circle"></i> Alarm &amp; Ring Streams Raised to 100%</div>
+                    <div><i class="fas fa-check-circle"></i> Continuous Vibration + WakeLock Active</div>
+                    <div><i class="fas fa-lock"></i> Un-backable Full-Screen Overlay</div>
                 </div>
-                <div style="width:100%;background:white;color:#991b1b;font-weight:700;padding:10px;border-radius:12px;font-size:0.84rem;">
-                    ENTER PIN TO SILENCE
+                <div style="width:100%;background:white;color:#991b1b;font-weight:800;padding:11px;border-radius:12px;font-size:0.86rem;">
+                    ENTER SECURITY PIN TO SILENCE
                 </div>
             </div>
         `
     },
     {
-        transform: 'rotateY(-8deg) rotateX(-5deg)',
+        transform: 'rotateY(-7deg) rotateX(-3deg)',
         pill: 'GPS LOCK',
+        caption: '03 / 04 • 14s Parallel GPS Fix & Verified Dual-SIM Maps SMS',
         html: `
             <div class="ui-card">
                 <div class="ui-card-title">
-                    <span><i class="fas fa-satellite"></i> Parallel Location Fix</span>
+                    <span><i class="fas fa-satellite"></i> Multi-Provider Location</span>
                     <span class="ui-pill pill-green">12m ACC</span>
                 </div>
                 <div class="map-radar">
                     <div class="radar-pin"><i class="fas fa-location-dot"></i></div>
                 </div>
+                <div style="font-size:0.74rem;color:#94a3b8;margin-top:8px;">Fused + Native GPS + Network race in 14s with freshest cache fallback</div>
             </div>
             <div class="ui-card">
                 <div class="ui-card-title">
-                    <span><i class="fas fa-sim-card" style="color:#34d399;"></i> Dual-SIM SMS Dispatched</span>
+                    <span><i class="fas fa-sim-card" style="color:#34d399;"></i> Dual-SIM GSM-7 SMS</span>
                     <span class="ui-pill pill-green">RESULT_OK</span>
                 </div>
-                <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:#cbd5e1;line-height:1.45;">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:0.71rem;color:#cbd5e1;line-height:1.45;">
                     FindMyPhone: https://maps.google.com/?q=31.52040,74.35870 (Acc:12m, Bat:84%)
                 </div>
+            </div>
+            <div class="sim-console locate" style="margin-top:auto;">
+                <span class="tag">DELIVERY CONFIRMED • SIM 1</span>
+                <div>Verified via carrier PendingIntent &amp; auto-logged</div>
             </div>
         `
     },
     {
-        transform: 'rotateY(12deg) rotateX(-4deg)',
+        transform: 'rotateY(9deg) rotateX(-3deg)',
         pill: 'GUARD ON',
+        caption: '04 / 04 • Control Panel Lock & Anti-Shutdown Power Guard',
         html: `
-            <div class="lock-clock" style="margin-top:6px;">
+            <div class="lock-clock" style="margin-top:4px;">
                 <div class="time" style="font-size:2.1rem;">16:05</div>
-                <div class="date">Screen Locked • Shield Armed</div>
+                <div class="date">Screen Locked • Anti-Theft Armed</div>
             </div>
             <div class="shield-overlay-ui">
                 <div style="color:#f87171;font-weight:700;font-size:0.78rem;letter-spacing:0.06em;margin-bottom:6px;">
-                    <i class="fas fa-shield-halved"></i> DEVICE PROTECTED
+                    <i class="fas fa-shield-halved"></i> LOCK GUARD ACTIVE
                 </div>
-                <div style="font-size:0.82rem;font-weight:600;color:white;">
-                    Power Menu &amp; Control Panel Blocked
+                <div style="font-size:0.86rem;font-weight:700;color:white;">
+                    Control Panel &amp; Power Menu Blocked
                 </div>
-                <div style="font-size:0.72rem;color:#94a3b8;margin-top:6px;">
-                    Unlock device with PIN/Biometrics to shut down or toggle Quick Settings.
+                <div style="font-size:0.74rem;color:#94a3b8;margin-top:6px;">
+                    Quick Settings swipe-down &amp; GlobalActions shutdown menu collapsed instantly while locked.
                 </div>
+            </div>
+            <div class="ui-card">
+                <div class="ui-card-title">
+                    <span><i class="fas fa-user-lock" style="color:#38bdf8;"></i> Anti-Uninstall + PIN</span>
+                    <span class="ui-pill pill-blue">PROTECTED</span>
+                </div>
+                <div style="font-size:0.74rem;color:#94a3b8;">Device Admin active • SHA-256 PIN lock • Tamper siren armed</div>
             </div>
             <div class="sim-console guard" style="margin-top:auto;">
                 <span class="tag">TAMPER LOGGED</span>
@@ -232,40 +257,52 @@ const storyStates = [
 
 function setStoryStep(index) {
     const clamped = Math.max(0, Math.min(storyStates.length - 1, index));
-    storySteps.forEach((el, idx) => el.classList.toggle('active', idx === clamped));
+    if (clamped === currentStoryStep) return;
+    currentStoryStep = clamped;
+
+    scrollyPills.forEach((btn, idx) => btn.classList.toggle('active', idx === clamped));
     const state = storyStates[clamped];
     if (storyPhone && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         storyPhone.style.transform = state.transform;
     }
     if (storyDndPill) storyDndPill.textContent = state.pill;
-    if (storyScreenContent) storyScreenContent.innerHTML = state.html;
+    if (scrollyLiveTitle) scrollyLiveTitle.textContent = state.caption;
+    if (storyScreenContent) {
+        storyScreenContent.classList.remove('step-anim');
+        void storyScreenContent.offsetWidth;
+        storyScreenContent.innerHTML = state.html;
+        storyScreenContent.classList.add('step-anim');
+    }
 }
 
-storySteps.forEach((step) => {
-    step.addEventListener('click', () => setStoryStep(Number(step.dataset.step)));
+scrollyPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+        const idx = Number(pill.dataset.step);
+        setStoryStep(idx);
+        if (scrollyCinema) {
+            const scrollable = Math.max(1, scrollyCinema.offsetHeight - window.innerHeight);
+            const targetTop = scrollyCinema.offsetTop + scrollable * ((idx + 0.12) / storyStates.length);
+            window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        }
+    });
 });
 
 function syncStoryStepOnScroll() {
-    if (!storySteps.length) return;
-    const anchorY = window.innerWidth <= 1024
-        ? window.innerHeight * 0.66
-        : window.innerHeight * 0.45;
-    let bestIndex = 0;
-    let bestDist = Infinity;
-    storySteps.forEach((step, idx) => {
-        const rect = step.getBoundingClientRect();
-        const center = rect.top + rect.height / 2;
-        const dist = Math.abs(center - anchorY);
-        if (dist < bestDist) {
-            bestDist = dist;
-            bestIndex = idx;
-        }
-    });
-    setStoryStep(bestIndex);
+    if (!scrollyCinema) return;
+    const rect = scrollyCinema.getBoundingClientRect();
+    const scrollable = Math.max(1, scrollyCinema.offsetHeight - window.innerHeight);
+    const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
+
+    if (scrollyProgressFill) {
+        scrollyProgressFill.style.width = `${(progress * 100).toFixed(1)}%`;
+    }
+    const stepIndex = Math.min(storyStates.length - 1, Math.floor(progress * storyStates.length));
+    setStoryStep(stepIndex);
 }
 
 window.addEventListener('scroll', syncStoryStepOnScroll, { passive: true });
 setStoryStep(0);
+syncStoryStepOnScroll();
 
 // Real Interactive 6-Step Tutorials
 const tutorialData = [
@@ -388,7 +425,8 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     });
 }
 
-// Reveal on Scroll Observer
+// Reveal on Scroll Observer (low threshold + scroll safety so tall mobile blocks never stay hidden)
+const revealElements = Array.from(document.querySelectorAll('.reveal'));
 const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -396,9 +434,23 @@ const revealObserver = new IntersectionObserver((entries) => {
             revealObserver.unobserve(entry.target);
         }
     });
-}, { threshold: 0.12 });
+}, { threshold: 0.01, rootMargin: '80px 0px' });
 
-document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+revealElements.forEach((el) => revealObserver.observe(el));
+
+function sweepVisibleReveals() {
+    const triggerY = window.innerHeight * 0.98;
+    revealElements.forEach((el) => {
+        if (el.classList.contains('visible')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= triggerY && rect.bottom >= -40) {
+            el.classList.add('visible');
+            revealObserver.unobserve(el);
+        }
+    });
+}
+window.addEventListener('scroll', sweepVisibleReveals, { passive: true });
+sweepVisibleReveals();
 
 // Real App Screenshots 3D Coverflow Slider & Lightbox
 const screenshotsData = [
@@ -511,9 +563,11 @@ function renderShotSlider() {
             blurPx = 1.5;
         }
 
-        slide.style.transform = `translate3d(${tx.toFixed(1)}px, 0px, ${tz.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
+        slide.style.transform = `perspective(1350px) translate3d(${tx.toFixed(1)}px, 0px, ${tz.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
         slide.style.opacity = opacity.toFixed(2);
-        slide.style.filter = blurPx > 0 ? `blur(${blurPx}px) brightness(0.75)` : `brightness(${(1 - abs * 0.14).toFixed(2)})`;
+        slide.style.filter = (blurPx > 0 && window.innerWidth > 768)
+            ? `blur(${blurPx}px) brightness(0.75)`
+            : `brightness(${(1 - abs * 0.14).toFixed(2)})`;
         slide.style.zIndex = String(30 - Math.round(abs * 10));
         slide.classList.toggle('is-active', idx === activeShot);
     });
